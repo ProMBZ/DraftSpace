@@ -1,0 +1,6 @@
+{
+  "name": "Draftspace",
+  "description": "Your workspace for better ideas. A collaborative rich-text document editor with SQLite persistence, file import, and role-based sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

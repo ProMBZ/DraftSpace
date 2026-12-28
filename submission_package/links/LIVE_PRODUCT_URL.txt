@@ -1,0 +1,13 @@
+PENDING DEPLOYMENT
+
+Status: Local finalization and QA phase complete. No public deployment has been published yet.
+
+Next step to deploy:
+1. Choose a host that supports Node.js 22+ and persistent storage (e.g., Render, Railway, Fly.io, or Cloud Run with persistent SQLite / hosted Postgres migration if scaling across multiple stateless instances).
+2. Set environment variables:
+   - NODE_ENV=production
+   - PORT=3000 (or host-assigned port)
+   - DRAFTSPACE_DB_PATH=/path/to/persistent/draftspace.db
+3. Build command: npm run build
+4. Start command: npm start
+5. After verifying the live URL (dashboard, editor autosave, .md import, and Alex/Jordan/Sam sharing), replace this file with the verified HTTPS URL.
