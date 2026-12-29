@@ -11,6 +11,7 @@ import type {
   ShareRole,
   TiptapDocument,
 } from '../types/domain.ts';
+import { localBackend, LocalApiError } from './localBackend.ts';
 
 export class ApiError extends Error {
   status: number;
@@ -23,6 +24,33 @@ export class ApiError extends Error {
     this.code = code;
     this.data = data;
   }
+}
+
+let usingLocalBackend = false;
+
+function runLocal<T>(fn: () => T): Promise<T> {
+  try {
+    return Promise.resolve(fn());
+  } catch (err) {
+    if (err instanceof LocalApiError) {
+      return Promise.reject(new ApiError(err.status, err.message, err.code, err.data));
+    }
+    return Promise.reject(err);
+  }
+}
+
+function isMissingBackendResponse(response: Response, isJson: boolean): boolean {
+  if (isJson) return false;
+  // Static hosts (Vercel, Netlify, Cloudflare Pages, vite preview) either return
+  // non-JSON 404/405/501 for /api/* or serve index.html (text/html) on catch-all rewrites.
+  if (response.status === 404 || response.status === 405 || response.status === 501) {
+    return true;
+  }
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (response.ok && contentType.includes('text/html')) {
+    return true;
+  }
+  return false;
 }
 
 async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -50,14 +78,14 @@ async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
     // non-JSON response fallback
   }
 
+  if (isMissingBackendResponse(response, isJson)) {
+    throw new ApiError(404, 'Backend API not available at this host.', 'BACKEND_UNAVAILABLE');
+  }
+
   if (!response.ok) {
-    const fallbackMessage =
-      response.status === 404 && !isJson
-        ? 'The Draftspace backend API was not found at this host. Run the Express server (npm start) or deploy with Node.js 22+ support.'
-        : `Request failed (${response.status}).`;
     throw new ApiError(
       response.status,
-      typeof payload.error === 'string' ? payload.error : fallbackMessage,
+      typeof payload.error === 'string' ? payload.error : `Request failed (${response.status}).`,
       typeof payload.code === 'string' ? payload.code : undefined,
       payload
     );
@@ -67,11 +95,25 @@ async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const api = {
-  getSession(): Promise<SessionResponse> {
-    return apiRequest<SessionResponse>('/api/auth/session');
+  async getSession(): Promise<SessionResponse> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getSession());
+    }
+    try {
+      return await apiRequest<SessionResponse>('/api/auth/session');
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'BACKEND_UNAVAILABLE') {
+        usingLocalBackend = true;
+        return runLocal(() => localBackend.getSession());
+      }
+      throw err;
+    }
   },
 
   switchDemoUser(email: string): Promise<SessionResponse> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.switchDemoUser(email));
+    }
     return apiRequest<SessionResponse>('/api/auth/session', {
       method: 'POST',
       body: JSON.stringify({ email }),
@@ -79,16 +121,25 @@ export const api = {
   },
 
   async listDocuments(): Promise<DocumentSummary[]> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.listDocuments());
+    }
     const res = await apiRequest<{ documents: DocumentSummary[] }>('/api/documents');
     return res.documents;
   },
 
   async getDocument(id: string): Promise<DocumentDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getDocument(id));
+    }
     const res = await apiRequest<{ document: DocumentDetail }>(`/api/documents/${encodeURIComponent(id)}`);
     return res.document;
   },
 
   async createDocument(input: { title?: string; content?: TiptapDocument } = {}): Promise<DocumentDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.createDocument(input));
+    }
     const res = await apiRequest<{ document: DocumentDetail }>('/api/documents', {
       method: 'POST',
       body: JSON.stringify(input),
@@ -100,6 +151,9 @@ export const api = {
     id: string,
     input: { title?: string; content?: TiptapDocument; expectedVersion?: number }
   ): Promise<DocumentDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.updateDocument(id, input));
+    }
     const res = await apiRequest<{ document: DocumentDetail }>(`/api/documents/${encodeURIComponent(id)}`, {
       method: 'PATCH',
       body: JSON.stringify(input),
@@ -108,12 +162,18 @@ export const api = {
   },
 
   async deleteDocument(id: string): Promise<void> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.deleteDocument(id));
+    }
     await apiRequest(`/api/documents/${encodeURIComponent(id)}`, {
       method: 'DELETE',
     });
   },
 
   async toggleStar(id: string, starred: boolean): Promise<DocumentSummary> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.toggleStar(id, starred));
+    }
     const res = await apiRequest<{ document: DocumentSummary }>(
       `/api/documents/${encodeURIComponent(id)}/star`,
       {
@@ -125,12 +185,18 @@ export const api = {
   },
 
   async getShares(documentId: string): Promise<{ owner: DemoUser; shares: ShareRecord[] }> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getShares(documentId));
+    }
     return apiRequest<{ owner: DemoUser; shares: ShareRecord[] }>(
       `/api/documents/${encodeURIComponent(documentId)}/shares`
     );
   },
 
   async addShare(documentId: string, email: string, role: ShareRole): Promise<ShareRecord> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.addShare(documentId, email, role));
+    }
     const res = await apiRequest<{ share: ShareRecord }>(
       `/api/documents/${encodeURIComponent(documentId)}/shares`,
       {
@@ -142,6 +208,9 @@ export const api = {
   },
 
   async updateShare(documentId: string, userId: string, role: ShareRole): Promise<ShareRecord> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.updateShare(documentId, userId, role));
+    }
     const res = await apiRequest<{ share: ShareRecord }>(
       `/api/documents/${encodeURIComponent(documentId)}/shares/${encodeURIComponent(userId)}`,
       {
@@ -153,6 +222,9 @@ export const api = {
   },
 
   async revokeShare(documentId: string, userId: string): Promise<void> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.revokeShare(documentId, userId));
+    }
     await apiRequest(
       `/api/documents/${encodeURIComponent(documentId)}/shares/${encodeURIComponent(userId)}`,
       {
@@ -167,6 +239,9 @@ export const api = {
     size: number;
     content: string;
   }): Promise<DocumentDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.importDocument(file));
+    }
     const res = await apiRequest<{ document: DocumentDetail }>('/api/documents/import', {
       method: 'POST',
       body: JSON.stringify(file),
@@ -175,6 +250,9 @@ export const api = {
   },
 
   async sendPresenceHeartbeat(documentId: string, mode: 'viewing' | 'editing'): Promise<PresenceEntry[]> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.sendPresenceHeartbeat(documentId, mode));
+    }
     const res = await apiRequest<{ presence: PresenceEntry[] }>(
       `/api/documents/${encodeURIComponent(documentId)}/presence`,
       {
@@ -186,6 +264,9 @@ export const api = {
   },
 
   async getComments(documentId: string): Promise<DocumentComment[]> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getComments(documentId));
+    }
     const res = await apiRequest<{ comments: DocumentComment[] }>(
       `/api/documents/${encodeURIComponent(documentId)}/comments`
     );
@@ -193,6 +274,9 @@ export const api = {
   },
 
   async addComment(documentId: string, body: string): Promise<DocumentComment> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.addComment(documentId, body));
+    }
     const res = await apiRequest<{ comment: DocumentComment }>(
       `/api/documents/${encodeURIComponent(documentId)}/comments`,
       {
@@ -208,6 +292,9 @@ export const api = {
     commentId: string,
     input: { body?: string; resolved?: boolean }
   ): Promise<DocumentComment> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.updateComment(documentId, commentId, input));
+    }
     const res = await apiRequest<{ comment: DocumentComment }>(
       `/api/documents/${encodeURIComponent(documentId)}/comments/${encodeURIComponent(commentId)}`,
       {
@@ -219,6 +306,9 @@ export const api = {
   },
 
   async deleteComment(documentId: string, commentId: string): Promise<void> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.deleteComment(documentId, commentId));
+    }
     await apiRequest(
       `/api/documents/${encodeURIComponent(documentId)}/comments/${encodeURIComponent(commentId)}`,
       {
@@ -228,6 +318,9 @@ export const api = {
   },
 
   async getVersions(documentId: string): Promise<DocumentVersionSummary[]> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getVersions(documentId));
+    }
     const res = await apiRequest<{ versions: DocumentVersionSummary[] }>(
       `/api/documents/${encodeURIComponent(documentId)}/versions`
     );
@@ -235,6 +328,9 @@ export const api = {
   },
 
   async getVersion(documentId: string, versionId: string): Promise<DocumentVersionDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.getVersion(documentId, versionId));
+    }
     const res = await apiRequest<{ version: DocumentVersionDetail }>(
       `/api/documents/${encodeURIComponent(documentId)}/versions/${encodeURIComponent(versionId)}`
     );
@@ -242,6 +338,9 @@ export const api = {
   },
 
   async createCheckpoint(documentId: string, reason = 'Saved checkpoint'): Promise<DocumentVersionSummary> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.createCheckpoint(documentId, reason));
+    }
     const res = await apiRequest<{ version: DocumentVersionSummary }>(
       `/api/documents/${encodeURIComponent(documentId)}/versions`,
       {
@@ -253,6 +352,9 @@ export const api = {
   },
 
   async restoreVersion(documentId: string, versionId: string): Promise<DocumentDetail> {
+    if (usingLocalBackend) {
+      return runLocal(() => localBackend.restoreVersion(documentId, versionId));
+    }
     const res = await apiRequest<{ document: DocumentDetail }>(
       `/api/documents/${encodeURIComponent(documentId)}/versions/${encodeURIComponent(versionId)}/restore`,
       {

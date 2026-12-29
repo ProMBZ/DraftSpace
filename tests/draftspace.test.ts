@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { DatabaseSync } from 'node:sqlite';
 import { initializeDatabase } from '../server/db.ts';
 import { createExpressApp } from '../server/app.ts';
+import { localBackend } from '../src/lib/localBackend.ts';
 import {
   addCommentForUser,
   addShareForOwner,
@@ -489,5 +490,52 @@ describe('HTTP API integration & server-side authorization', () => {
     } finally {
       localDb.close();
     }
+  });
+
+  it('provides full workspace parity via localBackend when deployed without Node.js API', () => {
+    const session = localBackend.getSession();
+    expect(session.user.email).toBe('alex@draftspace.demo');
+    expect(localBackend.listDocuments().length).toBeGreaterThanOrEqual(4);
+
+    // Create, share as commenter, verify Viewer/Commenter RBAC, checkpoint & restore
+    const created = localBackend.createDocument({ title: 'Static Host Check', content: RICH_CONTENT });
+    localBackend.addShare(created.id, 'jordan@draftspace.demo', 'commenter');
+    localBackend.addShare(created.id, 'sam@draftspace.demo', 'viewer');
+
+    const cp = localBackend.createCheckpoint(created.id, 'Checkpoint A');
+    localBackend.updateDocument(created.id, { title: 'Edited Title', expectedVersion: created.version });
+
+    // Stale expectedVersion triggers 409 VERSION_CONFLICT
+    expect(() =>
+      localBackend.updateDocument(created.id, { title: 'Stale', expectedVersion: created.version })
+    ).toThrow(/updated in another session/i);
+
+    // Switch to Sam (Viewer): blocked from editing and commenting
+    localBackend.switchDemoUser('sam@draftspace.demo');
+    expect(() => localBackend.addComment(created.id, 'Blocked')).toThrow(/Viewers cannot/i);
+    expect(() => localBackend.updateDocument(created.id, { title: 'Nope' })).toThrow(/read-only/i);
+
+    // Switch to Jordan (Commenter): can comment, cannot edit or restore
+    localBackend.switchDemoUser('jordan@draftspace.demo');
+    const cmt = localBackend.addComment(created.id, 'Looks solid.');
+    expect(cmt.body).toBe('Looks solid.');
+    expect(() => localBackend.updateDocument(created.id, { title: 'Nope' })).toThrow(/read-only/i);
+    expect(() => localBackend.restoreVersion(created.id, cp.id)).toThrow(/Only owners and editors/i);
+
+    // Switch back to Alex (Owner): restore checkpoint safely and clean up
+    localBackend.switchDemoUser('alex@draftspace.demo');
+    const restored = localBackend.restoreVersion(created.id, cp.id);
+    expect(restored.title).toBe('Static Host Check');
+
+    const imported = localBackend.importDocument({
+      filename: 'static-import.md',
+      mimeType: 'text/markdown',
+      size: 24,
+      content: '# Imported Heading\nBody',
+    });
+    expect(imported.title).toBe('Imported Heading');
+
+    localBackend.deleteDocument(imported.id);
+    localBackend.deleteDocument(created.id);
   });
 });
