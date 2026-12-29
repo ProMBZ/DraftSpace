@@ -15,8 +15,8 @@
 | 6 | Submission index           | Completed  | `SUBMISSION.md` & `submission_package/documentation/SUBMISSION.md` |
 | 7 | Google Drive handoff doc   | Completed  | `submission_package/GOOGLE_DRIVE_HANDOFF.md`                 |
 | 8 | Live product URL           | **Pending**| `submission_package/links/LIVE_PRODUCT_URL.txt` (`PENDING DEPLOYMENT`) |
-| 9 | Walkthrough video URL      | **Pending**| `submission_package/links/WALKTHROUGH_VIDEO_URL.txt` (`PENDING VIDEO RECORDING`) |
-| 10| Live browser screenshots   | **Pending**| `submission_package/screenshots/SCREENSHOTS_CHECKLIST.md` (no headless browser in container) |
+| 9 | Walkthrough video URL      | Completed  | `Draftspace - Ajaia LLC Assessment/03 - Links/WALKTHROUGH_VIDEO_URL.txt` |
+| 10| Live browser screenshots   | Completed  | `Draftspace - Ajaia LLC Assessment/04 - Screenshots/SCREENSHOTS_INDEX.md` (3 genuine browser captures) |
 
 ## Demo Credentials (Demo Authentication)
 
@@ -62,7 +62,7 @@ No passwords required. Switch accounts using the sidebar account switcher or `Ct
 ## Known Limitations & Environment Notes
 
 - **Demo auth only**: Accounts are passwordless seeded profiles for prototype evaluation, clearly labeled as demo authentication in the UI.
-- **No automated screenshots captured**: Headless Chromium/Playwright is unavailable in this container environment; screenshots must be taken manually from a browser using the checklist in `submission_package/screenshots/SCREENSHOTS_CHECKLIST.md`.
+- **Screenshots**: Three genuine screenshots were captured from the live product in a browser and added under `Draftspace - Ajaia LLC Assessment/04 - Screenshots/`.
 - **Single local Node stack**: Uses Vite + React + Express + Node 22 built-in `node:sqlite` instead of Next.js/Prisma (matches the workspace template).
 - **`@google/genai` template dependency**: Present in `package.json` from the base starter template; unused by Draftspace core logic.
 
