@@ -1,12 +1,3 @@
-SCREENSHOTS PENDING MANUAL CAPTURE
+SCREENSHOTS COMPLETE
 
-No headless browser (Chromium / Chrome / Playwright) is available in the build container, so no fake or placeholder images were generated.
-
-Capture genuine screenshots directly from the live product before uploading to Google Drive:
-URL: https://draftspace-ajaia.vercel.app/
-
-Recommended captures:
-1. 01_workspace_dashboard.png — Main dashboard showing sidebar, search bar, and miniature document preview cards.
-2. 02_document_editor.png — Open document editor showing floating toolbar, US Letter sheet, and collaborator presence strip.
-3. 03_sharing_permissions.png — Share dialog showing owner, collaborators, and Viewer / Commenter / Editor roles.
-4. 04_comments_or_history.png — Comments drawer or version history panel open beside the document.
+Three genuine browser screenshots are now available in this folder. See SCREENSHOTS_INDEX.md for the inventory and descriptions.
