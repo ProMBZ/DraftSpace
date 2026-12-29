@@ -39,16 +39,25 @@ async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   });
 
   let payload: Record<string, unknown> = {};
+  let isJson = false;
   try {
-    payload = (await response.json()) as Record<string, unknown>;
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      payload = (await response.json()) as Record<string, unknown>;
+      isJson = true;
+    }
   } catch {
     // non-JSON response fallback
   }
 
   if (!response.ok) {
+    const fallbackMessage =
+      response.status === 404 && !isJson
+        ? 'The Draftspace backend API was not found at this host. Run the Express server (npm start) or deploy with Node.js 22+ support.'
+        : `Request failed (${response.status}).`;
     throw new ApiError(
       response.status,
-      typeof payload.error === 'string' ? payload.error : `Request failed (${response.status}).`,
+      typeof payload.error === 'string' ? payload.error : fallbackMessage,
       typeof payload.code === 'string' ? payload.code : undefined,
       payload
     );

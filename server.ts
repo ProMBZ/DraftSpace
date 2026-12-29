@@ -12,6 +12,19 @@ async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
   const isProduction = process.env.NODE_ENV === 'production';
 
+  app.get('/favicon.ico', (_req, res) => {
+    const prodIcon = path.resolve(process.cwd(), 'dist', 'favicon.svg');
+    const devIcon = path.resolve(process.cwd(), 'public', 'favicon.svg');
+    const iconPath = fs.existsSync(prodIcon) ? prodIcon : devIcon;
+    if (fs.existsSync(iconPath)) {
+      res.setHeader('Content-Type', 'image/svg+xml');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.sendFile(iconPath);
+      return;
+    }
+    res.status(204).end();
+  });
+
   if (isProduction) {
     const distPath = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distPath));

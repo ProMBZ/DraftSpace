@@ -31,12 +31,12 @@ export function PresenceStrip({ entries, currentUserId }: PresenceStripProps) {
           </div>
         ))}
         {overflow > 0 && (
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#efefec] text-[11px] font-semibold text-[#52524e] ring-2 ring-white tabular-nums">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#f1f3f4] text-[11px] font-semibold text-[#5f6368] ring-2 ring-white tabular-nums">
             +{overflow}
           </span>
         )}
       </div>
-      <span className="text-[12px] text-[#767670] whitespace-nowrap">
+      <span className="text-[12px] text-[#5f6368] whitespace-nowrap">
         {others.length === 1
           ? `${others[0].user.name} ${others[0].mode === 'editing' ? 'editing' : 'viewing'}`
           : `${others.length} active`}

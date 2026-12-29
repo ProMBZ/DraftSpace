@@ -93,7 +93,7 @@ const SEED_DOCUMENTS: Array<{
                   type: 'paragraph',
                   content: [
                     { type: 'text', marks: [{ type: 'bold' }], text: 'Clear permissions:' },
-                    { type: 'text', text: ' Enforce Viewer and Editor access rules on every server request.' },
+                    { type: 'text', text: ' Enforce Viewer, Commenter, and Editor access rules on every server request.' },
                   ],
                 },
               ],
@@ -167,6 +167,18 @@ const SEED_DOCUMENTS: Array<{
                   content: [
                     { type: 'text', marks: [{ type: 'underline' }], text: 'Editor' },
                     { type: 'text', text: ' — can edit and save title or content, cannot delete or modify sharing.' },
+                  ],
+                },
+              ],
+            },
+            {
+              type: 'listItem',
+              content: [
+                {
+                  type: 'paragraph',
+                  content: [
+                    { type: 'text', marks: [{ type: 'underline' }], text: 'Commenter' },
+                    { type: 'text', text: ' — can read and post discussion comments without altering document text.' },
                   ],
                 },
               ],

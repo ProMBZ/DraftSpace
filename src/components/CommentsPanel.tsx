@@ -144,34 +144,34 @@ export function CommentsPanel({
           exit={{ opacity: 0, x: 24 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Document comments"
-          className="no-print fixed inset-y-0 right-0 z-30 flex w-full max-w-[360px] flex-col border-l border-[#e4e4df] bg-white shadow-[-12px_0_32px_-20px_rgba(23,23,23,0.18)] lg:top-[113px]"
+          className="no-print fixed inset-y-0 right-0 z-30 flex w-full max-w-[360px] flex-col border-l border-[#dadce0] bg-white shadow-[-12px_0_32px_-20px_rgba(32,33,36,0.18)] lg:top-[120px]"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-[#ecece7] px-4 py-3.5">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#e8eaed] px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-[#52524e]" aria-hidden="true" />
-              <h2 className="text-[14px] font-semibold text-[#171717]">Comments</h2>
+              <MessageSquare className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />
+              <h2 className="text-[14px] font-semibold text-[#202124]">Comments</h2>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close comments panel"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {/* Segmented filter */}
-          <div className="shrink-0 border-b border-[#ecece7] px-4 py-2.5">
-            <div className="inline-flex w-full rounded-lg bg-[#f3f3f0] p-1">
+          <div className="shrink-0 border-b border-[#e8eaed] px-4 py-2.5">
+            <div className="inline-flex w-full rounded-lg bg-[#f1f3f4] p-1">
               <button
                 type="button"
                 onClick={() => setShowResolved(false)}
                 className={`flex-1 rounded-md py-1.5 text-[12.5px] font-medium transition-colors tabular-nums ${
                   !showResolved
-                    ? 'bg-white text-[#171717] shadow-sm'
-                    : 'text-[#6b6b65] hover:text-[#171717]'
+                    ? 'bg-white text-[#202124] shadow-sm'
+                    : 'text-[#5f6368] hover:text-[#202124]'
                 }`}
               >
                 Open ({openComments.length})
@@ -181,8 +181,8 @@ export function CommentsPanel({
                 onClick={() => setShowResolved(true)}
                 className={`flex-1 rounded-md py-1.5 text-[12.5px] font-medium transition-colors tabular-nums ${
                   showResolved
-                    ? 'bg-white text-[#171717] shadow-sm'
-                    : 'text-[#6b6b65] hover:text-[#171717]'
+                    ? 'bg-white text-[#202124] shadow-sm'
+                    : 'text-[#5f6368] hover:text-[#202124]'
                 }`}
               >
                 Resolved ({resolvedComments.length})
@@ -195,7 +195,7 @@ export function CommentsPanel({
             {error && (
               <div
                 role="alert"
-                className="mb-3 flex items-start gap-2 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3 py-2 text-[12.5px] text-[#991b1b]"
+                className="mb-3 flex items-start gap-2 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-3 py-2 text-[12.5px] text-[#a50e0e]"
               >
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
@@ -205,22 +205,22 @@ export function CommentsPanel({
             {loading ? (
               <div className="space-y-3 py-2" aria-busy="true">
                 {[0, 1].map((i) => (
-                  <div key={i} className="animate-pulse rounded-xl border border-[#ecece7] p-3.5">
+                  <div key={i} className="animate-pulse rounded-xl border border-[#e8eaed] p-3.5">
                     <div className="flex items-center gap-2">
-                      <div className="h-6 w-6 rounded-full bg-[#efefec]" />
-                      <div className="h-3 w-20 rounded bg-[#efefec]" />
+                      <div className="h-6 w-6 rounded-full bg-[#f1f3f4]" />
+                      <div className="h-3 w-20 rounded bg-[#f1f3f4]" />
                     </div>
-                    <div className="mt-3 h-3 w-full rounded bg-[#f3f3f0]" />
-                    <div className="mt-1.5 h-3 w-3/4 rounded bg-[#f3f3f0]" />
+                    <div className="mt-3 h-3 w-full rounded bg-[#f1f3f4]" />
+                    <div className="mt-1.5 h-3 w-3/4 rounded bg-[#f1f3f4]" />
                   </div>
                 ))}
               </div>
             ) : visible.length === 0 ? (
               <div className="py-12 text-center">
-                <p className="text-[13.5px] font-medium text-[#171717]">
+                <p className="text-[13.5px] font-medium text-[#202124]">
                   {showResolved ? 'No resolved comments' : 'No open comments yet'}
                 </p>
-                <p className="mt-1 text-[12.5px] text-[#767670]">
+                <p className="mt-1 text-[12.5px] text-[#5f6368]">
                   {showResolved
                     ? 'Resolved discussion notes appear here.'
                     : canComment
@@ -240,32 +240,32 @@ export function CommentsPanel({
                   return (
                     <li
                       key={comment.id}
-                      className="rounded-xl border border-[#e4e4df] bg-[#fafaf8] p-3.5"
+                      className="rounded-xl border border-[#dadce0] bg-[#f8f9fa] p-3.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
                           <Avatar name={comment.author.name} src={comment.author.avatarUrl} size="xs" />
-                          <span className="truncate text-[13px] font-medium text-[#171717]">
+                          <span className="truncate text-[13px] font-medium text-[#202124]">
                             {comment.author.name}
                           </span>
-                          <span className="shrink-0 text-[11.5px] text-[#767670] tabular-nums">
+                          <span className="shrink-0 text-[11.5px] text-[#5f6368] tabular-nums">
                             {formatRelativeTime(comment.createdAt)}
                           </span>
                         </div>
                       </div>
 
-                      <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#333330]">
+                      <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#3c4043]">
                         {comment.body}
                       </p>
 
                       {(canResolve || canDelete) && (
-                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#ecece7] pt-2">
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#e8eaed] pt-2">
                           {canResolve ? (
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => void handleToggleResolve(comment)}
-                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-medium text-[#52524e] transition-colors hover:bg-white hover:text-[#171717] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] font-medium text-[#5f6368] transition-colors hover:bg-white hover:text-[#202124] disabled:opacity-50"
                             >
                               {comment.resolved ? (
                                 <>
@@ -290,7 +290,7 @@ export function CommentsPanel({
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="rounded-md px-2 py-1 text-[11.5px] font-medium text-[#52524e] hover:bg-white"
+                                  className="rounded-md px-2 py-1 text-[11.5px] font-medium text-[#5f6368] hover:bg-white"
                                 >
                                   Cancel
                                 </button>
@@ -298,7 +298,7 @@ export function CommentsPanel({
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => void handleDelete(comment)}
-                                  className="rounded-md bg-[#b91c1c] px-2 py-1 text-[11.5px] font-medium text-white hover:bg-[#991b1b]"
+                                  className="rounded-md bg-[#c5221f] px-2 py-1 text-[11.5px] font-medium text-white hover:bg-[#a50e0e]"
                                 >
                                   Delete
                                 </button>
@@ -309,7 +309,7 @@ export function CommentsPanel({
                                 disabled={isBusy}
                                 onClick={() => setConfirmDeleteId(comment.id)}
                                 aria-label="Delete comment"
-                                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#767670] transition-colors hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:opacity-50"
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[#5f6368] transition-colors hover:bg-[#fce8e6] hover:text-[#c5221f] disabled:opacity-50"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -325,7 +325,7 @@ export function CommentsPanel({
           </div>
 
           {/* Composer */}
-          <div className="shrink-0 border-t border-[#ecece7] bg-white p-3.5">
+          <div className="shrink-0 border-t border-[#e8eaed] bg-white p-3.5">
             {canComment ? (
               <form onSubmit={handleAdd} className="space-y-2">
                 <label htmlFor="comment-composer" className="sr-only">
@@ -344,14 +344,14 @@ export function CommentsPanel({
                   rows={2}
                   maxLength={2000}
                   placeholder="Write a comment or suggestion…"
-                  className="w-full resize-none rounded-lg border border-[#e4e4df] bg-[#fafaf8] px-3 py-2 text-[13px] text-[#171717] placeholder:text-[#8e8e87] focus:border-[#3730a3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
+                  className="w-full resize-none rounded-lg border border-[#dadce0] bg-[#f8f9fa] px-3 py-2 text-[13px] text-[#202124] placeholder:text-[#70757a] focus:border-[#1a73e8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/15"
                 />
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11.5px] text-[#767670]">Ctrl/⌘ + Enter to post</span>
+                  <span className="text-[11.5px] text-[#5f6368]">Ctrl/⌘ + Enter to post</span>
                   <button
                     type="submit"
                     disabled={submitting || !draft.trim()}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#3730a3] px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-50"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#1a73e8] px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1557b0] disabled:opacity-50"
                   >
                     {submitting ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -363,7 +363,7 @@ export function CommentsPanel({
                 </div>
               </form>
             ) : (
-              <p className="text-[12.5px] leading-snug text-[#767670]">
+              <p className="text-[12.5px] leading-snug text-[#5f6368]">
                 Viewers have read-only access. Ask the owner to upgrade your role to Commenter or Editor to join the discussion.
               </p>
             )}

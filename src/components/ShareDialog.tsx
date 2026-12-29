@@ -145,7 +145,7 @@ export function ShareDialog({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#171717]/30 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-[#202124]/30 backdrop-blur-[1px]"
           />
 
           <motion.div
@@ -153,24 +153,24 @@ export function ShareDialog({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-[#e4e4df] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(23,23,23,0.18)]"
+            className="relative z-10 w-full max-w-lg rounded-2xl border border-[#dadce0] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(32,33,36,0.18)]"
           >
             {/* Header */}
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <h2
                   id="share-dialog-title"
-                  className="text-[17px] font-semibold tracking-tight text-[#171717]"
+                  className="text-[17px] font-semibold tracking-tight text-[#202124]"
                 >
                   Share document
                 </h2>
-                <p className="mt-0.5 truncate text-[13px] text-[#6b6b65]">{doc.title}</p>
+                <p className="mt-0.5 truncate text-[13px] text-[#5f6368]">{doc.title}</p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close sharing dialog"
-                className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717]"
+                className="-mr-1 -mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -178,7 +178,7 @@ export function ShareDialog({
 
             {/* Invite Form */}
             <form onSubmit={handleShare} className="mt-5 space-y-3">
-              <label htmlFor="share-email-input" className="block text-[13px] font-medium text-[#52524e]">
+              <label htmlFor="share-email-input" className="block text-[13px] font-medium text-[#5f6368]">
                 Add demo collaborator
               </label>
               <div className="flex flex-col gap-2 sm:flex-row">
@@ -192,7 +192,7 @@ export function ShareDialog({
                     if (error) setError(null);
                   }}
                   placeholder="jordan@draftspace.demo"
-                  className="h-10 min-w-0 flex-1 rounded-lg border border-[#e4e4df] bg-white px-3 text-[13.5px] text-[#171717] placeholder:text-[#8e8e87] focus:border-[#3730a3] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-[#dadce0] bg-white px-3 text-[13.5px] text-[#202124] placeholder:text-[#70757a] focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/15"
                 />
                 <datalist id="draftspace-demo-users">
                   {availableDemoUsers.map((u) => (
@@ -210,7 +210,7 @@ export function ShareDialog({
                     id="share-role-select"
                     value={role}
                     onChange={(e) => setRole(e.target.value as ShareRole)}
-                    className="h-10 rounded-lg border border-[#e4e4df] bg-white px-3 text-[13px] font-medium text-[#171717] focus:border-[#3730a3] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
+                    className="h-10 rounded-lg border border-[#dadce0] bg-white px-3 text-[13px] font-medium text-[#202124] focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/15"
                   >
                     <option value="viewer">Viewer</option>
                     <option value="commenter">Commenter</option>
@@ -220,7 +220,7 @@ export function ShareDialog({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#3730a3] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[#1a73e8] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#1557b0] disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
                     {submitting ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -233,7 +233,7 @@ export function ShareDialog({
               </div>
 
               {availableDemoUsers.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#767670]">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#5f6368]">
                   <span>Available demo accounts:</span>
                   {availableDemoUsers.map((u) => (
                     <button
@@ -243,7 +243,7 @@ export function ShareDialog({
                         setEmail(u.email);
                         if (error) setError(null);
                       }}
-                      className="font-medium text-[#3730a3] underline-offset-2 hover:underline"
+                      className="font-medium text-[#1a73e8] underline-offset-2 hover:underline"
                     >
                       {u.name}
                     </button>
@@ -251,14 +251,14 @@ export function ShareDialog({
                 </div>
               )}
 
-              <p className="text-[11.5px] leading-snug text-[#767670]">
+              <p className="text-[11.5px] leading-snug text-[#5f6368]">
                 Viewer: read only · Commenter: read &amp; comment · Editor: edit, comment &amp; restore versions
               </p>
 
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3 py-2 text-[12.5px] text-[#991b1b]"
+                  className="flex items-start gap-2 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-3 py-2 text-[12.5px] text-[#a50e0e]"
                 >
                   <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{error}</span>
@@ -267,26 +267,26 @@ export function ShareDialog({
             </form>
 
             {/* People with access */}
-            <div className="mt-6 border-t border-[#ecece7] pt-4">
-              <h3 className="text-[12.5px] font-medium text-[#767670]">People with access</h3>
+            <div className="mt-6 border-t border-[#e8eaed] pt-4">
+              <h3 className="text-[12.5px] font-medium text-[#5f6368]">People with access</h3>
 
               {loading ? (
                 <div className="mt-3 space-y-2.5" aria-busy="true">
                   {[0, 1].map((idx) => (
                     <div key={idx} className="flex h-11 animate-pulse items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-full bg-[#efefec]" />
+                        <div className="h-8 w-8 rounded-full bg-[#f1f3f4]" />
                         <div className="space-y-1.5">
-                          <div className="h-3 w-20 rounded bg-[#efefec]" />
-                          <div className="h-2.5 w-32 rounded bg-[#f3f3f0]" />
+                          <div className="h-3 w-20 rounded bg-[#f1f3f4]" />
+                          <div className="h-2.5 w-32 rounded bg-[#f1f3f4]" />
                         </div>
                       </div>
-                      <div className="h-3 w-12 rounded bg-[#efefec]" />
+                      <div className="h-3 w-12 rounded bg-[#f1f3f4]" />
                     </div>
                   ))}
                 </div>
               ) : (
-                <ul className="mt-2 divide-y divide-[#f2f2ee]">
+                <ul className="mt-2 divide-y divide-[#e8eaed]">
                   {/* Owner */}
                   <li className="flex items-center justify-between gap-3 py-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
@@ -296,16 +296,16 @@ export function ShareDialog({
                         size="md"
                       />
                       <div className="min-w-0">
-                        <p className="truncate text-[13.5px] font-medium text-[#171717]">
+                        <p className="truncate text-[13.5px] font-medium text-[#202124]">
                           {(owner ?? doc.owner).name}
                           {(owner ?? doc.owner).id === currentUser.id ? ' (you)' : ''}
                         </p>
-                        <p className="truncate text-[12px] text-[#767670]">
+                        <p className="truncate text-[12px] text-[#5f6368]">
                           {(owner ?? doc.owner).email}
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 text-[12.5px] font-medium text-[#52524e]">Owner</span>
+                    <span className="shrink-0 text-[12.5px] font-medium text-[#5f6368]">Owner</span>
                   </li>
 
                   {/* Collaborators */}
@@ -317,10 +317,10 @@ export function ShareDialog({
                         <div className="flex min-w-0 items-center gap-2.5">
                           <Avatar name={share.user.name} src={share.user.avatarUrl} size="md" />
                           <div className="min-w-0">
-                            <p className="truncate text-[13.5px] font-medium text-[#171717]">
+                            <p className="truncate text-[13.5px] font-medium text-[#202124]">
                               {share.user.name}
                             </p>
-                            <p className="truncate text-[12px] text-[#767670]">{share.user.email}</p>
+                            <p className="truncate text-[12px] text-[#5f6368]">{share.user.email}</p>
                           </div>
                         </div>
 
@@ -331,7 +331,7 @@ export function ShareDialog({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => setPendingRevokeUserId(null)}
-                                className="inline-flex h-8 items-center justify-center rounded-lg border border-[#e4e4df] bg-white px-2.5 text-[12px] font-medium text-[#52524e] transition-colors hover:bg-[#f3f3f0] disabled:opacity-50"
+                                className="inline-flex h-8 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-2.5 text-[12px] font-medium text-[#5f6368] transition-colors hover:bg-[#f1f3f4] disabled:opacity-50"
                               >
                                 Cancel
                               </button>
@@ -340,7 +340,7 @@ export function ShareDialog({
                                 disabled={isBusy}
                                 onClick={() => void handleRevoke(share)}
                                 aria-label={`Confirm removing ${share.user.name}'s access`}
-                                className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-[#b91c1c] px-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#991b1b] disabled:opacity-60"
+                                className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-[#c5221f] px-2.5 text-[12px] font-medium text-white transition-colors hover:bg-[#a50e0e] disabled:opacity-60"
                               >
                                 {isBusy && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}
                                 <span>Remove</span>
@@ -353,7 +353,7 @@ export function ShareDialog({
                                 value={share.role}
                                 disabled={isBusy}
                                 onChange={(e) => void handleUpdateRole(share, e.target.value as ShareRole)}
-                                className="h-8 rounded-lg border border-[#e4e4df] bg-white px-2 text-[12.5px] font-medium text-[#171717] transition-colors hover:border-[#c9c9c2] focus:border-[#3730a3] focus:outline-none disabled:opacity-50"
+                                className="h-8 rounded-lg border border-[#dadce0] bg-white px-2 text-[12.5px] font-medium text-[#202124] transition-colors hover:border-[#bdc1c6] focus:border-[#1a73e8] focus:outline-none disabled:opacity-50"
                               >
                                 <option value="viewer">Viewer</option>
                                 <option value="commenter">Commenter</option>
@@ -366,7 +366,7 @@ export function ShareDialog({
                                 onClick={() => setPendingRevokeUserId(share.userId)}
                                 aria-label={`Remove ${share.user.name}'s access`}
                                 title="Remove access"
-                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#fef2f2] hover:text-[#b91c1c] disabled:opacity-50"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5f6368] transition-colors hover:bg-[#fce8e6] hover:text-[#c5221f] disabled:opacity-50"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                               </button>
@@ -378,7 +378,7 @@ export function ShareDialog({
                   })}
 
                   {shares.length === 0 && (
-                    <li className="py-4 text-[13px] text-[#767670]">
+                    <li className="py-4 text-[13px] text-[#5f6368]">
                       Not shared with anyone yet. Only you can view or edit this document.
                     </li>
                   )}
@@ -386,11 +386,11 @@ export function ShareDialog({
               )}
             </div>
 
-            <div className="mt-5 flex justify-end border-t border-[#ecece7] pt-4">
+            <div className="mt-5 flex justify-end border-t border-[#e8eaed] pt-4">
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-9 items-center justify-center rounded-lg border border-[#e4e4df] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-4 text-[13px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4]"
               >
                 Done
               </button>

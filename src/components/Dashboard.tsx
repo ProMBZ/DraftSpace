@@ -37,15 +37,15 @@ interface DashboardProps {
 
 const FILTER_META: Record<SidebarFilter, { heading: string; subtitle: string }> = {
   all: {
-    heading: 'Your workspace for better ideas',
+    heading: 'All documents',
     subtitle: 'Create, organize, and share drafts with your team.',
   },
   mine: {
-    heading: 'My Documents',
-    subtitle: 'Drafts you own and manage sharing permissions for.',
+    heading: 'My documents',
+    subtitle: 'Drafts you own and manage permissions for.',
   },
   shared: {
-    heading: 'Shared With Me',
+    heading: 'Shared with me',
     subtitle: 'Documents collaborators have shared with your account.',
   },
   starred: {
@@ -75,33 +75,37 @@ function sortDocuments(list: DocumentSummary[], sort: SortOption): DocumentSumma
 function DashboardSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading documents" className="space-y-8">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {[0, 1, 2].map((idx) => (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[0, 1, 2, 3].map((idx) => (
           <div
             key={idx}
-            className="h-[146px] animate-pulse rounded-xl border border-[#e4e4df] bg-white p-5"
+            className="h-[178px] overflow-hidden rounded-lg border border-[#dadce0] bg-white"
           >
-            <div className="h-4 w-2/3 rounded bg-[#efefec]" />
-            <div className="mt-3 h-3 w-full rounded bg-[#f3f3f0]" />
-            <div className="mt-2 h-3 w-4/5 rounded bg-[#f3f3f0]" />
-            <div className="mt-8 flex items-center justify-between border-t border-[#f0f0eb] pt-3">
-              <div className="h-3 w-24 rounded bg-[#efefec]" />
-              <div className="h-3 w-12 rounded bg-[#efefec]" />
+            <div className="h-[108px] border-b border-[#e8eaed] bg-[#f8f9fa] px-4 pt-3">
+              <div className="h-full rounded-t-sm border-x border-t border-[#e8eaed] bg-white p-3.5">
+                <div className="h-2.5 w-2/3 rounded bg-[#e8eaed]" />
+                <div className="mt-2.5 h-2 w-full rounded bg-[#f1f3f4]" />
+                <div className="mt-1.5 h-2 w-5/6 rounded bg-[#f1f3f4]" />
+              </div>
+            </div>
+            <div className="space-y-2 px-3.5 py-3">
+              <div className="h-3.5 w-3/4 rounded bg-[#e8eaed]" />
+              <div className="h-2.5 w-1/2 rounded bg-[#f1f3f4]" />
             </div>
           </div>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#e4e4df] bg-white">
+      <div className="overflow-hidden rounded-lg border border-[#dadce0] bg-white">
         {[0, 1, 2, 3].map((idx) => (
           <div
             key={idx}
-            className="flex h-[54px] animate-pulse items-center justify-between border-b border-[#f0f0eb] px-5 last:border-b-0"
+            className="flex h-12 items-center justify-between border-b border-[#e8eaed] px-5 last:border-b-0"
           >
-            <div className="h-4 w-1/3 rounded bg-[#efefec]" />
-            <div className="hidden h-3 w-20 rounded bg-[#f3f3f0] sm:block" />
-            <div className="hidden h-3 w-16 rounded bg-[#f3f3f0] sm:block" />
-            <div className="h-3 w-14 rounded bg-[#efefec]" />
+            <div className="h-3.5 w-1/3 rounded bg-[#e8eaed]" />
+            <div className="hidden h-3 w-20 rounded bg-[#f1f3f4] sm:block" />
+            <div className="hidden h-3 w-16 rounded bg-[#f1f3f4] sm:block" />
+            <div className="h-3 w-14 rounded bg-[#e8eaed]" />
           </div>
         ))}
       </div>
@@ -158,11 +162,15 @@ export function Dashboard({
     let scoped = searchedAll;
     if (activeFilter === 'mine') scoped = mine;
     else if (activeFilter === 'shared') scoped = shared;
-    else if (activeFilter === 'starred') scoped = sortDocuments(searchedAll.filter((d) => d.isStarred), sortOption);
+    else if (activeFilter === 'starred')
+      scoped = sortDocuments(
+        searchedAll.filter((d) => d.isStarred),
+        sortOption
+      );
     else scoped = sortDocuments(searchedAll, sortOption);
 
     return {
-      recentDocs: byRecency.slice(0, 3),
+      recentDocs: byRecency.slice(0, 4),
       myDocs: mine,
       sharedDocs: shared,
       filteredDocs: scoped,
@@ -173,16 +181,16 @@ export function Dashboard({
   const isDefaultOverview = activeFilter === 'all' && !normalizedQuery;
 
   const renderTableSection = (title: string, list: DocumentSummary[]) => (
-    <section className="space-y-2.5">
+    <section className="space-y-3">
       <div className="flex items-baseline justify-between px-0.5">
-        <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#171717]">{title}</h2>
-        <span className="text-[12px] text-[#767670] tabular-nums">
+        <h2 className="text-[14px] font-medium text-[#202124]">{title}</h2>
+        <span className="text-[12px] text-[#5f6368] tabular-nums">
           {list.length} {list.length === 1 ? 'document' : 'documents'}
         </span>
       </div>
 
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {list.map((doc) => (
             <DocumentRow
               key={doc.id}
@@ -197,16 +205,16 @@ export function Dashboard({
           ))}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#e4e4df] bg-white">
-          <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(110px,1fr)_minmax(120px,0.9fr)_minmax(80px,0.6fr)_68px] items-center gap-3 border-b border-[#ecece7] bg-[#fafaf8] px-5 py-2.5 text-[12px] font-medium text-[#767670] sm:grid">
-            <span>Title</span>
+        <div className="overflow-hidden rounded-lg border border-[#dadce0] bg-white">
+          <div className="hidden grid-cols-[minmax(0,2.3fr)_minmax(120px,1fr)_minmax(120px,0.85fr)_minmax(88px,0.6fr)_72px] items-center gap-3 border-b border-[#e8eaed] bg-[#f8f9fa] px-5 py-2.5 text-[12px] font-medium text-[#5f6368] sm:grid">
+            <span>Name</span>
             <span>Owner</span>
             <span>Access</span>
             <span className="text-right">Modified</span>
             <span className="sr-only">Actions</span>
           </div>
 
-          <div className="divide-y divide-[#f0f0eb]">
+          <div className="divide-y divide-[#e8eaed]">
             {list.map((doc) => (
               <DocumentRow
                 key={doc.id}
@@ -228,18 +236,18 @@ export function Dashboard({
   const renderEmptyState = () => {
     if (normalizedQuery) {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4d4ce] bg-white px-6 py-16 text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3f3f0] text-[#52524e]">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#dadce0] bg-white px-6 py-16 text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1f3f4] text-[#5f6368]">
             <Search className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-[16px] font-semibold text-[#171717]">No matching documents</h3>
-          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#6b6b65]">
+          <h3 className="mt-4 text-[16px] font-medium text-[#202124]">No matching documents</h3>
+          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#5f6368]">
             No documents matched “{searchQuery}”. Try another title, keyword, or collaborator name.
           </p>
           <button
             type="button"
             onClick={() => setSearchQuery('')}
-            className="mt-5 inline-flex h-10 items-center justify-center rounded-lg border border-[#e4e4df] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+            className="mt-5 inline-flex h-9 items-center justify-center rounded-md border border-[#dadce0] bg-white px-4 text-[13px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4]"
           >
             Clear search
           </button>
@@ -249,13 +257,13 @@ export function Dashboard({
 
     if (activeFilter === 'shared') {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4d4ce] bg-white px-6 py-16 text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3f3f0] text-[#52524e]">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#dadce0] bg-white px-6 py-16 text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1f3f4] text-[#5f6368]">
             <Users className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-[16px] font-semibold text-[#171717]">Nothing shared with you yet</h3>
-          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#6b6b65]">
-            When another team member shares a document with {currentUser.email}, it will appear here automatically.
+          <h3 className="mt-4 text-[16px] font-medium text-[#202124]">Nothing shared with you yet</h3>
+          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#5f6368]">
+            When another collaborator shares a document with {currentUser.email}, it will appear here.
           </p>
         </div>
       );
@@ -263,44 +271,44 @@ export function Dashboard({
 
     if (activeFilter === 'starred') {
       return (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4d4ce] bg-white px-6 py-16 text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3f3f0] text-[#52524e]">
+        <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#dadce0] bg-white px-6 py-16 text-center">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1f3f4] text-[#5f6368]">
             <Star className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-[16px] font-semibold text-[#171717]">No starred documents</h3>
-          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#6b6b65]">
-            Star documents you open often to keep them easy to reach from the sidebar.
+          <h3 className="mt-4 text-[16px] font-medium text-[#202124]">No starred documents</h3>
+          <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#5f6368]">
+            Star documents you open often to keep them easy to reach here.
           </p>
         </div>
       );
     }
 
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#d4d4ce] bg-white px-6 py-16 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#eef2ff] text-[#3730a3]">
+      <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#dadce0] bg-white px-6 py-16 text-center">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#e8f0fe] text-[#1a73e8]">
           <FileText className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h3 className="mt-4 text-[16px] font-semibold text-[#171717]">Create your first document</h3>
-        <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#6b6b65]">
-          Start from a blank canvas or import an existing Markdown or plain text file to get moving.
+        <h3 className="mt-4 text-[16px] font-medium text-[#202124]">Create your first document</h3>
+        <p className="mt-1.5 max-w-sm text-[13.5px] leading-relaxed text-[#5f6368]">
+          Start from a blank page or import a Markdown or plain text file.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
             onClick={onCreateDocument}
             disabled={creating}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#3730a3] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-60"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[#1a73e8] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#1557b0] disabled:opacity-60"
           >
             <FilePlus2 className="h-4 w-4" aria-hidden="true" />
-            <span>New Document</span>
+            <span>New document</span>
           </button>
           <button
             type="button"
             onClick={onOpenImport}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#e4e4df] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-md border border-[#dadce0] bg-white px-4 text-[13.5px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4]"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
-            <span>Import File</span>
+            <span>Import file</span>
           </button>
         </div>
       </div>
@@ -308,112 +316,98 @@ export function Dashboard({
   };
 
   return (
-    <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-      {/* Compact Top Bar */}
-      <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#e4e4df] bg-[#f7f7f5]/95 px-4 backdrop-blur-sm sm:px-8">
-        <div className="flex min-w-0 items-center gap-3">
+    <div className="flex min-h-screen min-w-0 flex-1 flex-col bg-[#f8f9fa]">
+      {/* Google Docs-style Clean White Top Bar */}
+      <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-[#e8eaed] bg-white px-4 sm:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open navigation menu"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#52524e] transition-colors hover:bg-[#efefec] hover:text-[#171717] lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="truncate text-[13px] font-medium text-[#52524e]">
-            Draftspace <span className="mx-1.5 text-[#a1a19a]" aria-hidden="true">/</span>{' '}
-            <span className="text-[#171717]">
-              {activeFilter === 'all' ? 'All Documents' : meta.heading}
-            </span>
+
+          {/* Centered Search Bar (Docs Home signature) */}
+          <div className="relative w-full max-w-xl">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5f6368]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search documents"
+              aria-label="Search documents"
+              className="h-10 w-full rounded-full bg-[#f1f3f4] pl-10 pr-20 text-[14px] text-[#202124] placeholder:text-[#5f6368] transition-[background-color,box-shadow] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#dadce0] focus:shadow-[0_1px_3px_rgba(32,33,36,0.16)]"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search query"
+                className="absolute right-2.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-[#5f6368] hover:bg-[#e8eaed] hover:text-[#202124]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                title="Quick open (Ctrl/Cmd+K)"
+                aria-label="Open quick search"
+                className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 items-center rounded border border-[#dadce0] bg-white px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[10.5px] text-[#5f6368] transition-colors hover:border-[#bdc1c6] hover:text-[#202124] md:inline-flex"
+              >
+                ⌘K
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenCommandPalette}
-            aria-label="Open quick search"
-            title="Quick open (Ctrl/Cmd+K)"
-            className="hidden h-9 items-center gap-2 rounded-lg border border-[#e4e4df] bg-white px-3 text-[12.5px] text-[#6b6b65] transition-colors hover:border-[#c9c9c2] hover:text-[#171717] md:inline-flex whitespace-nowrap shrink-0"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Quick open</span>
-            <kbd className="ml-1 rounded border border-[#e4e4df] bg-[#f7f7f5] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[10.5px] text-[#767670]">
-              ⌘K
-            </kbd>
-          </button>
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onOpenImport}
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#e4e4df] bg-white px-3 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0] whitespace-nowrap shrink-0 sm:px-3.5"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md border border-[#dadce0] bg-white px-3 text-[13px] font-medium text-[#202124] whitespace-nowrap transition-colors hover:bg-[#f1f3f4] sm:px-3.5"
           >
-            <Upload className="h-3.5 w-3.5 text-[#52524e]" aria-hidden="true" />
-            <span className="hidden sm:inline">Import Document</span>
-            <span className="sm:hidden">Import</span>
+            <Upload className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
+            <span className="hidden sm:inline">Import</span>
           </button>
           <button
             type="button"
             onClick={onCreateDocument}
             disabled={creating}
-            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#3730a3] px-3.5 text-[13px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-60 whitespace-nowrap shrink-0 sm:px-4"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-md bg-[#1a73e8] px-3.5 text-[13px] font-medium text-white whitespace-nowrap transition-colors hover:bg-[#1557b0] disabled:opacity-60 sm:px-4"
           >
             <FilePlus2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{creating ? 'Creating…' : 'New Document'}</span>
+            <span>{creating ? 'Creating…' : 'New document'}</span>
           </button>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-8 sm:px-8 sm:py-10">
+      <main className="mx-auto w-full max-w-[1160px] flex-1 px-4 py-7 sm:px-8 sm:py-8">
         <motion.div
           key={activeFilter}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-8"
         >
-          {/* Heading + Supporting line */}
+          {/* Heading & Controls Row */}
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h1 className="text-[clamp(1.5rem,2.4vw,1.95rem)] font-bold tracking-[-0.028em] text-[#171717]">
-                {activeFilter === 'all' ? `Welcome back, ${currentUser.name}` : meta.heading}
+              <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-[#202124] sm:text-[24px]">
+                {activeFilter === 'all' ? 'Documents' : meta.heading}
               </h1>
-              <p className="mt-1.5 text-[14.5px] text-[#6b6b65]">
-                {meta.subtitle}
-              </p>
-            </div>
-          </div>
-
-          {/* Search & Sort Controls */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative flex-1 sm:max-w-md">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8e8e87]"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search documents by title, text, or owner…"
-                aria-label="Search documents"
-                className="h-10 w-full rounded-lg border border-[#e4e4df] bg-white pl-9 pr-9 text-[13.5px] text-[#171717] placeholder:text-[#8e8e87] transition-colors focus:border-[#3730a3] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[#767670] hover:bg-[#f3f3f0] hover:text-[#171717]"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+              <p className="mt-1 text-[13.5px] text-[#5f6368]">{meta.subtitle}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-              <div className="flex items-center gap-2">
-                <ArrowUpDown className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+            <div className="flex items-center gap-2 self-start sm:self-auto">
+              <div className="flex items-center gap-1.5">
+                <ArrowUpDown className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                 <label htmlFor="sort-documents" className="sr-only">
                   Sort documents
                 </label>
@@ -421,10 +415,10 @@ export function Dashboard({
                   id="sort-documents"
                   value={sortOption}
                   onChange={(e) => setSortOption(e.target.value as SortOption)}
-                  className="h-10 rounded-lg border border-[#e4e4df] bg-white px-3 text-[13px] font-medium text-[#171717] transition-colors hover:border-[#c9c9c2] focus:border-[#3730a3] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
+                  className="h-9 rounded-md border border-[#dadce0] bg-white px-2.5 text-[13px] font-medium text-[#202124] transition-colors hover:border-[#bdc1c6] focus:border-[#1a73e8] focus:outline-none"
                 >
-                  <option value="updated_desc">Last modified (newest)</option>
-                  <option value="updated_asc">Last modified (oldest)</option>
+                  <option value="updated_desc">Last modified</option>
+                  <option value="updated_asc">Oldest modified</option>
                   <option value="title_asc">Title (A–Z)</option>
                   <option value="title_desc">Title (Z–A)</option>
                 </select>
@@ -433,7 +427,7 @@ export function Dashboard({
               <div
                 role="group"
                 aria-label="Document layout"
-                className="inline-flex h-10 items-center gap-0.5 rounded-lg border border-[#e4e4df] bg-white p-1"
+                className="inline-flex h-9 items-center gap-0.5 rounded-md border border-[#dadce0] bg-white p-0.5"
               >
                 <button
                   type="button"
@@ -441,10 +435,10 @@ export function Dashboard({
                   aria-pressed={viewMode === 'list'}
                   aria-label="List view"
                   title="List view"
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+                  className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded transition-colors ${
                     viewMode === 'list'
-                      ? 'bg-[#f3f3f0] text-[#171717]'
-                      : 'text-[#767670] hover:text-[#171717]'
+                      ? 'bg-[#e8f0fe] text-[#1a73e8]'
+                      : 'text-[#5f6368] hover:text-[#202124]'
                   }`}
                 >
                   <List className="h-4 w-4" aria-hidden="true" />
@@ -455,10 +449,10 @@ export function Dashboard({
                   aria-pressed={viewMode === 'grid'}
                   aria-label="Grid view"
                   title="Grid view"
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors ${
+                  className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded transition-colors ${
                     viewMode === 'grid'
-                      ? 'bg-[#f3f3f0] text-[#171717]'
-                      : 'text-[#767670] hover:text-[#171717]'
+                      ? 'bg-[#e8f0fe] text-[#1a73e8]'
+                      : 'text-[#5f6368] hover:text-[#202124]'
                   }`}
                 >
                   <LayoutGrid className="h-4 w-4" aria-hidden="true" />
@@ -471,13 +465,13 @@ export function Dashboard({
           {error && (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-3.5 text-[13.5px] text-[#991b1b]"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-4 py-3 text-[13px] text-[#a50e0e]"
             >
               <span>{error}</span>
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex h-8 items-center justify-center rounded-lg border border-[#fca5a5] bg-white px-3 text-[12.5px] font-medium text-[#991b1b] transition-colors hover:bg-[#fef2f2]"
+                className="inline-flex h-8 items-center justify-center rounded-md border border-[#f5c2c0] bg-white px-3 text-[12.5px] font-medium text-[#a50e0e] transition-colors hover:bg-[#fce8e6]"
               >
                 Try again
               </button>
@@ -491,16 +485,14 @@ export function Dashboard({
             documents.length === 0 ? (
               renderEmptyState()
             ) : (
-              <div className="space-y-9">
-                {/* Recent Documents */}
+              <div className="space-y-8">
+                {/* Recent Documents with miniature sheet previews */}
                 <section className="space-y-3">
                   <div className="flex items-baseline justify-between px-0.5">
-                    <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#171717]">
-                      Recent Documents
-                    </h2>
-                    <span className="text-[12px] text-[#767670]">Latest activity</span>
+                    <h2 className="text-[14px] font-medium text-[#202124]">Recent documents</h2>
+                    <span className="text-[12px] text-[#5f6368]">Latest activity</span>
                   </div>
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {recentDocs.map((doc) => (
                       <DocumentRow
                         key={doc.id}
@@ -517,19 +509,19 @@ export function Dashboard({
                 </section>
 
                 {/* My Documents */}
-                {myDocs.length > 0 && renderTableSection('My Documents', myDocs)}
+                {myDocs.length > 0 && renderTableSection('My documents', myDocs)}
 
                 {/* Shared With Me */}
                 {sharedDocs.length > 0 ? (
-                  renderTableSection('Shared With Me', sharedDocs)
+                  renderTableSection('Shared with me', sharedDocs)
                 ) : (
                   <section className="space-y-2.5">
-                    <h2 className="px-0.5 text-[14px] font-semibold tracking-[-0.01em] text-[#171717]">
-                      Shared With Me
+                    <h2 className="px-0.5 text-[14px] font-medium text-[#202124]">
+                      Shared with me
                     </h2>
-                    <div className="rounded-xl border border-dashed border-[#d4d4ce] bg-white/70 px-5 py-6 text-[13.5px] text-[#6b6b65]">
+                    <div className="rounded-lg border border-dashed border-[#dadce0] bg-white px-5 py-6 text-[13.5px] text-[#5f6368]">
                       No documents have been shared with {currentUser.name} yet. Switch accounts or ask a collaborator to share one with{' '}
-                      <span className="font-medium text-[#171717]">{currentUser.email}</span>.
+                      <span className="font-medium text-[#202124]">{currentUser.email}</span>.
                     </div>
                   </section>
                 )}
@@ -539,7 +531,7 @@ export function Dashboard({
             renderEmptyState()
           ) : (
             renderTableSection(
-              normalizedQuery ? 'Search Results' : meta.heading,
+              normalizedQuery ? 'Search results' : meta.heading,
               filteredDocs
             )
           )}

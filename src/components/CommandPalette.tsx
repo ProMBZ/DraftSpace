@@ -69,7 +69,7 @@ export function CommandPalette({
         section: 'Actions',
         label: 'New Document',
         sublabel: 'Create a blank draft',
-        icon: <FilePlus2 className="h-4 w-4 text-[#3730a3]" aria-hidden="true" />,
+        icon: <FilePlus2 className="h-4 w-4 text-[#1a73e8]" aria-hidden="true" />,
         action: () => {
           onClose();
           onCreateDocument();
@@ -80,7 +80,7 @@ export function CommandPalette({
         section: 'Actions',
         label: 'Import Document',
         sublabel: 'Upload .md or .txt file',
-        icon: <Upload className="h-4 w-4 text-[#52524e]" aria-hidden="true" />,
+        icon: <Upload className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
         action: () => {
           onClose();
           onOpenImport();
@@ -93,7 +93,7 @@ export function CommandPalette({
         id: 'nav_all',
         section: 'Go to',
         label: 'All Documents',
-        icon: <FileText className="h-4 w-4 text-[#767670]" aria-hidden="true" />,
+        icon: <FileText className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
         action: () => {
           onClose();
           onSelectFilter('all');
@@ -103,7 +103,7 @@ export function CommandPalette({
         id: 'nav_mine',
         section: 'Go to',
         label: 'My Documents',
-        icon: <FolderOpen className="h-4 w-4 text-[#767670]" aria-hidden="true" />,
+        icon: <FolderOpen className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
         action: () => {
           onClose();
           onSelectFilter('mine');
@@ -113,7 +113,7 @@ export function CommandPalette({
         id: 'nav_shared',
         section: 'Go to',
         label: 'Shared With Me',
-        icon: <Users className="h-4 w-4 text-[#767670]" aria-hidden="true" />,
+        icon: <Users className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
         action: () => {
           onClose();
           onSelectFilter('shared');
@@ -123,7 +123,7 @@ export function CommandPalette({
         id: 'nav_starred',
         section: 'Go to',
         label: 'Starred',
-        icon: <Star className="h-4 w-4 text-[#767670]" aria-hidden="true" />,
+        icon: <Star className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
         action: () => {
           onClose();
           onSelectFilter('starred');
@@ -136,7 +136,7 @@ export function CommandPalette({
       section: 'Documents',
       label: doc.title,
       sublabel: `${doc.owner.name} · ${formatRelativeTime(doc.updatedAt)}`,
-      icon: <FileText className="h-4 w-4 text-[#52524e]" aria-hidden="true" />,
+      icon: <FileText className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />,
       action: () => {
         onClose();
         onOpenDocument(doc.id);
@@ -229,7 +229,7 @@ export function CommandPalette({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#171717]/30 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-[#202124]/30 backdrop-blur-[1px]"
           />
 
           <motion.div
@@ -237,20 +237,20 @@ export function CommandPalette({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -4 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-[#e4e4df] bg-white shadow-[0_28px_60px_-20px_rgba(23,23,23,0.24)]"
+            className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-[#dadce0] bg-white shadow-[0_28px_60px_-20px_rgba(32,33,36,0.24)]"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 border-b border-[#ecece7] px-4 py-3">
-              <Search className="h-4.5 w-4.5 shrink-0 text-[#767670]" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-[#e8eaed] px-4 py-3">
+              <Search className="h-4.5 w-4.5 shrink-0 text-[#5f6368]" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Jump to a document, action, or demo account…"
-                className="min-w-0 flex-1 bg-transparent text-[14.5px] text-[#171717] placeholder:text-[#8e8e87] focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-[14.5px] text-[#202124] placeholder:text-[#70757a] focus:outline-none"
               />
-              <kbd className="hidden rounded-md border border-[#e4e4df] bg-[#f7f7f5] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-[#767670] sm:inline-block">
+              <kbd className="hidden rounded-md border border-[#dadce0] bg-[#f8f9fa] px-1.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-[#5f6368] sm:inline-block">
                 Esc
               </kbd>
             </div>
@@ -258,13 +258,13 @@ export function CommandPalette({
             {/* Results */}
             <div className="subtle-scroll max-h-[52vh] overflow-y-auto p-2">
               {sections.length === 0 ? (
-                <div className="px-4 py-10 text-center text-[13.5px] text-[#767670]">
+                <div className="px-4 py-10 text-center text-[13.5px] text-[#5f6368]">
                   No commands or documents matched “{query}”.
                 </div>
               ) : (
                 sections.map(([sectionTitle, entries]) => (
                   <div key={sectionTitle} className="mb-2 last:mb-0">
-                    <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-medium text-[#767670]">
+                    <p className="px-2.5 pb-1 pt-1.5 text-[11.5px] font-medium text-[#5f6368]">
                       {sectionTitle}
                     </p>
                     <ul role="listbox">
@@ -277,7 +277,7 @@ export function CommandPalette({
                               onMouseEnter={() => setSelectedIndex(flatIndex)}
                               onClick={item.action}
                               className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2.5 text-left transition-colors ${
-                                active ? 'bg-[#eef2ff] text-[#171717]' : 'text-[#171717] hover:bg-[#f5f5f2]'
+                                active ? 'bg-[#e8f0fe] text-[#202124]' : 'text-[#202124] hover:bg-[#f1f3f4]'
                               }`}
                             >
                               <span className="flex min-w-0 items-center gap-2.5">
@@ -289,14 +289,14 @@ export function CommandPalette({
                                     {item.label}
                                   </span>
                                   {item.sublabel && (
-                                    <span className="mt-0.5 block truncate text-[12px] text-[#767670] leading-tight">
+                                    <span className="mt-0.5 block truncate text-[12px] text-[#5f6368] leading-tight">
                                       {item.sublabel}
                                     </span>
                                   )}
                                 </span>
                               </span>
                               {active && (
-                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#3730a3]" aria-hidden="true" />
+                                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#1a73e8]" aria-hidden="true" />
                               )}
                             </button>
                           </li>
@@ -309,7 +309,7 @@ export function CommandPalette({
             </div>
 
             {/* Subtle footer hints */}
-            <div className="flex items-center justify-between border-t border-[#ecece7] bg-[#fafaf8] px-4 py-2 text-[11.5px] text-[#767670]">
+            <div className="flex items-center justify-between border-t border-[#e8eaed] bg-[#f8f9fa] px-4 py-2 text-[11.5px] text-[#5f6368]">
               <span>Use ↑ ↓ to navigate · Enter to select</span>
               <span className="font-[family-name:var(--font-mono)]">Ctrl/⌘ + K</span>
             </div>

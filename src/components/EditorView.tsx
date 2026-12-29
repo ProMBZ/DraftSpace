@@ -20,6 +20,7 @@ import {
   Star,
   Trash2,
 } from 'lucide-react';
+import { DraftspaceMark } from './Sidebar.tsx';
 import type { DocumentDetail, PresenceEntry, TiptapDocument } from '../types/domain.ts';
 import { api, ApiError } from '../lib/api.ts';
 import { countWords, formatReadingTime, formatRelativeTime } from '../lib/contentUtils.ts';
@@ -397,7 +398,7 @@ export function EditorView({
   const renderSaveIndicator = () => {
     if (readOnly) {
       return (
-        <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#52524e] whitespace-nowrap">
+        <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#5f6368] whitespace-nowrap">
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{initialDoc.role === 'commenter' ? 'Can comment' : 'View only'}</span>
         </span>
@@ -409,9 +410,9 @@ export function EditorView({
         return (
           <span
             aria-live="polite"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#52524e] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#5f6368] whitespace-nowrap"
           >
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#3730a3]" aria-hidden="true" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1a73e8]" aria-hidden="true" />
             <span>Saving…</span>
           </span>
         );
@@ -419,7 +420,7 @@ export function EditorView({
         return (
           <span
             aria-live="polite"
-            className="inline-flex items-center gap-1.5 text-[12.5px] text-[#767670] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[12.5px] text-[#5f6368] whitespace-nowrap"
           >
             <Cloud className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Unsaved changes</span>
@@ -437,7 +438,7 @@ export function EditorView({
                 void executeSave();
               }
             }}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] font-medium text-[#b91c1c] transition-colors hover:bg-[#fef2f2] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] font-medium text-[#c5221f] transition-colors hover:bg-[#fce8e6] whitespace-nowrap"
           >
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{saveStatus === 'conflict' ? 'Out of date · Reload' : 'Not saved · Retry'}</span>
@@ -448,7 +449,7 @@ export function EditorView({
         return (
           <span
             aria-live="polite"
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#15803d] whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#137333] whitespace-nowrap"
             title={`Saved ${formatRelativeTime(lastSavedAt)} (revision ${version})`}
           >
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -459,59 +460,81 @@ export function EditorView({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f7f5]">
-      {/* Sticky Editor Header + Formatting Toolbar */}
-      <div className="no-print sticky top-0 z-20 bg-white shadow-[0_1px_0_#e4e4df]">
-        <header className="relative flex h-16 items-center justify-between gap-3 border-b border-[#ecece7] px-3 sm:px-5">
+    <div className="flex min-h-screen flex-col bg-[#f8f9fa]">
+      {/* Sticky Google Docs-style Header + Floating Toolbar */}
+      <div className="no-print sticky top-0 z-20 bg-[#f8f9fa]">
+        <header className="relative flex h-16 items-center justify-between gap-3 border-b border-[#e8eaed] bg-white px-3 sm:px-4">
           {saveStatus === 'saving' && (
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-[2px] animate-pulse bg-[#3730a3]/65"
-            />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-[#e8f0fe]">
+              <span className="saving-progress-bar block h-full w-1/3 bg-[#1a73e8]" />
+            </span>
           )}
-          {/* Left: Back + Editable Title */}
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+
+          {/* Left: Brand icon (Back) + Title + Star */}
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => void handleBack()}
               aria-label="Back to workspace"
-              title="Back to workspace"
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-[#52524e] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717] sm:px-2.5"
+              title="Back to Draftspace Home"
+              className="inline-flex h-10 shrink-0 items-center justify-center gap-1 rounded-lg px-1.5 text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden md:inline">Workspace</span>
+              <DraftspaceMark className="h-7 w-7 shrink-0" />
+              <ArrowLeft className="h-3.5 w-3.5 md:hidden" aria-hidden="true" />
             </button>
 
-            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-[#e4e4df]" />
-
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => handleTitleChange(e.target.value)}
-              onBlur={handleTitleBlur}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.currentTarget.blur();
-                  editor?.commands.focus();
-                }
-              }}
-              readOnly={readOnly}
-              aria-label="Document title"
-              placeholder="Untitled Document"
-              maxLength={160}
-              className={`min-w-0 flex-1 truncate rounded-md bg-transparent px-2 py-1 font-[family-name:var(--font-display)] text-[15px] font-semibold tracking-[-0.015em] text-[#171717] transition-colors sm:text-[16px] ${
-                readOnly
-                  ? 'cursor-default text-[#333330]'
-                  : 'hover:bg-[#f7f7f5] focus:bg-[#f7f7f5] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/20'
-              }`}
-            />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex min-w-0 items-center gap-1">
+                <input
+                  type="text"
+                  value={title}
+                  onChange={(e) => handleTitleChange(e.target.value)}
+                  onBlur={handleTitleBlur}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.currentTarget.blur();
+                      editor?.commands.focus();
+                    }
+                  }}
+                  readOnly={readOnly}
+                  aria-label="Document title"
+                  placeholder="Untitled Document"
+                  maxLength={160}
+                  className={`min-w-0 max-w-md flex-1 truncate rounded bg-transparent px-1.5 py-0.5 font-[family-name:var(--font-display)] text-[15.5px] font-medium tracking-[-0.01em] text-[#202124] transition-colors sm:text-[17px] ${
+                    readOnly
+                      ? 'cursor-default text-[#3c4043]'
+                      : 'border border-transparent hover:border-[#dadce0] focus:border-[#1a73e8] focus:bg-white focus:outline-none'
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => onToggleStar(initialDoc)}
+                  aria-label={initialDoc.isStarred ? 'Unstar document' : 'Star document'}
+                  title={initialDoc.isStarred ? 'Remove star' : 'Star document'}
+                  className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124] sm:inline-flex"
+                >
+                  <Star
+                    className={`h-4 w-4 ${initialDoc.isStarred ? 'fill-[#fbbc04] text-[#b06000]' : ''}`}
+                  />
+                </button>
+              </div>
+              <div className="hidden items-center gap-2 px-1.5 text-[11.5px] text-[#5f6368] sm:flex">
+                <button
+                  type="button"
+                  onClick={() => void handleBack()}
+                  className="hover:text-[#1a73e8] hover:underline"
+                >
+                  Workspace
+                </button>
+                <span aria-hidden="true">·</span>
+                {renderSaveIndicator()}
+              </div>
+            </div>
           </div>
 
-          {/* Right: Presence + Save Status + Comments + History + Share + Actions */}
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          {/* Right: Presence + Comments + History + Share + Options */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <PresenceStrip entries={presence} currentUserId={currentUserId} />
-
-            <div className="hidden sm:flex">{renderSaveIndicator()}</div>
 
             <button
               type="button"
@@ -519,13 +542,13 @@ export function EditorView({
               aria-pressed={sidePanel === 'comments'}
               aria-label="Toggle comments panel"
               title="Comments"
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-medium transition-colors ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium transition-colors ${
                 sidePanel === 'comments'
-                  ? 'bg-[#eef2ff] text-[#3730a3] ring-1 ring-[#c7d2fe]'
-                  : 'text-[#52524e] hover:bg-[#f3f3f0] hover:text-[#171717]'
+                  ? 'bg-[#e8f0fe] text-[#174ea6]'
+                  : 'text-[#444746] hover:bg-[#f1f3f4] hover:text-[#202124]'
               }`}
             >
-              <MessageSquare className="h-4 w-4" aria-hidden="true" />
+              <MessageSquare className="h-4.5 w-4.5" aria-hidden="true" />
               {openCommentCount > 0 && (
                 <span className="tabular-nums text-[12px]">{openCommentCount}</span>
               )}
@@ -537,32 +560,20 @@ export function EditorView({
               aria-pressed={sidePanel === 'history'}
               aria-label="Toggle version history"
               title="Version history"
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
                 sidePanel === 'history'
-                  ? 'bg-[#eef2ff] text-[#3730a3] ring-1 ring-[#c7d2fe]'
-                  : 'text-[#52524e] hover:bg-[#f3f3f0] hover:text-[#171717]'
+                  ? 'bg-[#e8f0fe] text-[#174ea6]'
+                  : 'text-[#444746] hover:bg-[#f1f3f4] hover:text-[#202124]'
               }`}
             >
-              <History className="h-4 w-4" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onToggleStar(initialDoc)}
-              aria-label={initialDoc.isStarred ? 'Unstar document' : 'Star document'}
-              title={initialDoc.isStarred ? 'Remove star' : 'Star document'}
-              className="hidden h-9 w-9 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717] sm:inline-flex"
-            >
-              <Star
-                className={`h-4 w-4 ${initialDoc.isStarred ? 'fill-[#d97706] text-[#d97706]' : ''}`}
-              />
+              <History className="h-4.5 w-4.5" aria-hidden="true" />
             </button>
 
             {isOwner && (
               <button
                 type="button"
                 onClick={() => onOpenShare(initialDoc)}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[#3730a3] px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#312e81] whitespace-nowrap shrink-0 sm:px-3.5"
+                className="ml-0.5 inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#c2e7ff] px-3.5 text-[13.5px] font-medium text-[#001d35] whitespace-nowrap transition-colors hover:bg-[#a8d8ff] sm:px-4"
               >
                 <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Share</span>
@@ -576,7 +587,7 @@ export function EditorView({
                 aria-label="Document options"
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#52524e] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#444746] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
               >
                 <MoreHorizontal className="h-4.5 w-4.5" />
               </button>
@@ -589,20 +600,21 @@ export function EditorView({
                     exit={{ opacity: 0, scale: 0.96, y: 4 }}
                     transition={{ duration: 0.14 }}
                     role="menu"
-                    className="absolute right-0 top-full z-30 mt-1.5 w-52 rounded-xl border border-[#e4e4df] bg-white p-1 shadow-[0_14px_30px_-10px_rgba(23,23,23,0.18)]"
+                    className="absolute right-0 top-full z-30 mt-1.5 w-52 rounded-lg border border-[#dadce0] bg-white p-1 shadow-[0_8px_24px_-4px_rgba(32,33,36,0.16)]"
                   >
                     <button
                       type="button"
                       role="menuitem"
                       onClick={() => {
                         setMenuOpen(false);
-                        const json = (editor?.getJSON() as TiptapDocument | undefined) ?? initialDoc.content;
+                        const json =
+                          (editor?.getJSON() as TiptapDocument | undefined) ?? initialDoc.content;
                         downloadDocumentAsMarkdown(pendingTitleRef.current || initialDoc.title, json);
                         onNotify('Downloaded Markdown copy.', 'success');
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+                      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-[#202124] transition-colors hover:bg-[#f1f3f4]"
                     >
-                      <Download className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+                      <Download className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                       <span>Download as .md</span>
                     </button>
 
@@ -613,9 +625,9 @@ export function EditorView({
                         setMenuOpen(false);
                         window.print();
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+                      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-[#202124] transition-colors hover:bg-[#f1f3f4]"
                     >
-                      <Printer className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+                      <Printer className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                       <span>Export PDF (Print)</span>
                     </button>
 
@@ -626,9 +638,9 @@ export function EditorView({
                         setMenuOpen(false);
                         void onReloadDocument(initialDoc.id);
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+                      className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-[#202124] transition-colors hover:bg-[#f1f3f4]"
                     >
-                      <RefreshCw className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+                      <RefreshCw className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                       <span>Reload latest</span>
                     </button>
 
@@ -641,12 +653,12 @@ export function EditorView({
                             setMenuOpen(false);
                             onOpenShare(initialDoc);
                           }}
-                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-[#171717] transition-colors hover:bg-[#f3f3f0]"
+                          className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-[#202124] transition-colors hover:bg-[#f1f3f4]"
                         >
-                          <Share2 className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+                          <Share2 className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                           <span>Manage sharing</span>
                         </button>
-                        <div className="my-1 border-t border-[#ecece7]" />
+                        <div className="my-1 border-t border-[#e8eaed]" />
                         <button
                           type="button"
                           role="menuitem"
@@ -654,7 +666,7 @@ export function EditorView({
                             setMenuOpen(false);
                             onRequestDelete(initialDoc);
                           }}
-                          className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-[#b91c1c] transition-colors hover:bg-[#fef2f2]"
+                          className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-[#c5221f] transition-colors hover:bg-[#fce8e6]"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Delete document</span>
@@ -673,17 +685,17 @@ export function EditorView({
 
       {/* Contextual banners */}
       {(readOnly || saveStatus === 'error' || saveStatus === 'conflict') && (
-        <div className="no-print mx-auto w-full max-w-[780px] px-4 pt-4 sm:px-6">
+        <div className="no-print mx-auto w-full max-w-[816px] px-4 pt-3 sm:px-6">
           {saveStatus === 'conflict' ? (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-3 text-[13px] text-[#991b1b]"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-4 py-2.5 text-[13px] text-[#a50e0e]"
             >
               <span>{saveError || 'A newer version of this document exists on the server.'}</span>
               <button
                 type="button"
                 onClick={() => void onReloadDocument(initialDoc.id)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#fca5a5] bg-white px-3 text-[12.5px] font-medium text-[#991b1b] hover:bg-[#fef2f2]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#f5c2c0] bg-white px-3 text-[12.5px] font-medium text-[#a50e0e] hover:bg-[#fce8e6]"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reload latest</span>
@@ -692,29 +704,29 @@ export function EditorView({
           ) : saveStatus === 'error' ? (
             <div
               role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#fecaca] bg-[#fef2f2] px-4 py-3 text-[13px] text-[#991b1b]"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-4 py-2.5 text-[13px] text-[#a50e0e]"
             >
               <span>{saveError || 'Your latest changes have not been saved.'}</span>
               {!accessLost && (
                 <button
                   type="button"
                   onClick={() => void executeSave()}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#fca5a5] bg-white px-3 text-[12.5px] font-medium text-[#991b1b] hover:bg-[#fef2f2]"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#f5c2c0] bg-white px-3 text-[12.5px] font-medium text-[#a50e0e] hover:bg-[#fce8e6]"
                 >
                   Retry save
                 </button>
               )}
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-[#e4e4df] bg-[#fafaf8] px-4 py-2.5 text-[13px] text-[#52524e]">
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-[#dadce0] bg-white px-4 py-2 text-[13px] text-[#5f6368]">
               <span className="inline-flex items-center gap-2">
-                <Lock className="h-3.5 w-3.5 text-[#767670]" aria-hidden="true" />
+                <Lock className="h-3.5 w-3.5 text-[#5f6368]" aria-hidden="true" />
                 <span>
                   {accessLost
                     ? 'Your access to this document was changed or revoked.'
                     : initialDoc.role === 'commenter'
                       ? `Commenter access · Shared by ${initialDoc.owner.name} — read-only body, comments enabled`
-                      : `Read-only access · Shared by ${initialDoc.owner.name} as Viewer`}
+                      : `View only · Shared by ${initialDoc.owner.name}`}
                 </span>
               </span>
             </div>
@@ -723,27 +735,29 @@ export function EditorView({
       )}
 
       {/* Mobile compact save indicator */}
-      <div className="no-print flex items-center justify-between px-4 pt-3 text-[12px] text-[#767670] sm:hidden">
+      <div className="no-print flex items-center justify-between px-4 pt-3 text-[12px] text-[#5f6368] sm:hidden">
         {renderSaveIndicator()}
-        <span className="tabular-nums">{wordCount} {wordCount === 1 ? 'word' : 'words'}</span>
+        <span className="tabular-nums">
+          {wordCount} {wordCount === 1 ? 'word' : 'words'}
+        </span>
       </div>
 
-      {/* Distraction-free Document Paper Canvas */}
+      {/* US Letter-proportioned Document Paper Canvas */}
       <main
-        className={`print-doc-shell mx-auto w-full max-w-[780px] flex-1 px-4 py-5 transition-[margin] duration-200 sm:px-6 sm:py-9 ${
+        className={`print-doc-shell mx-auto w-full max-w-[816px] flex-1 px-4 py-4 transition-[margin] duration-200 sm:px-6 sm:py-6 ${
           sidePanel !== 'none' ? 'lg:mr-[392px]' : ''
         }`}
       >
         <motion.article
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="print-doc-sheet draftspace-editor rounded-2xl border border-[#e4e4df] bg-white px-6 py-9 shadow-[0_1px_3px_rgba(23,23,23,0.03)] sm:px-14 sm:py-14"
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="print-doc-sheet draftspace-editor rounded-sm border border-[#dadce0] bg-white px-7 py-10 shadow-[0_1px_3px_rgba(32,33,36,0.06)] sm:px-16 sm:py-16"
         >
           <EditorContent editor={editor} />
 
           {/* Subtle document footer metadata */}
-          <footer className="no-print mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0f0eb] pt-4 text-[12px] text-[#767670]">
+          <footer className="no-print mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8eaed] pt-4 text-[12px] text-[#5f6368]">
             <div className="flex items-center gap-2">
               <Avatar name={initialDoc.owner.name} src={initialDoc.owner.avatarUrl} size="xs" />
               <span>Owner: {initialDoc.owner.name}</span>
@@ -759,7 +773,9 @@ export function EditorView({
               </span>
             </div>
             <div className="flex items-center gap-2 tabular-nums">
-              <span>{wordCount} {wordCount === 1 ? 'word' : 'words'}</span>
+              <span>
+                {wordCount} {wordCount === 1 ? 'word' : 'words'}
+              </span>
               <span aria-hidden="true">·</span>
               <span>{formatReadingTime(wordCount)}</span>
               <span aria-hidden="true">·</span>

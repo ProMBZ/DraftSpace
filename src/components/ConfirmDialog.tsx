@@ -56,7 +56,7 @@ export function ConfirmDialog({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => !busy && onCancel()}
-            className="absolute inset-0 bg-[#171717]/30 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-[#202124]/30 backdrop-blur-[1px]"
           />
 
           <motion.div
@@ -64,12 +64,12 @@ export function ConfirmDialog({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#e4e4df] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(23,23,23,0.18)]"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-[#dadce0] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(32,33,36,0.18)]"
           >
             <div className="flex items-start justify-between gap-4">
               <h2
                 id="confirm-dialog-title"
-                className="text-[17px] font-semibold tracking-tight text-[#171717]"
+                className="text-[17px] font-semibold tracking-tight text-[#202124]"
               >
                 {title}
               </h2>
@@ -78,13 +78,13 @@ export function ConfirmDialog({
                 onClick={onCancel}
                 disabled={busy}
                 aria-label="Close dialog"
-                className="-mr-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717] disabled:opacity-50"
+                className="-mr-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124] disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p id="confirm-dialog-description" className="mt-2.5 text-[14px] leading-relaxed text-[#52524e]">
+            <p id="confirm-dialog-description" className="mt-2.5 text-[14px] leading-relaxed text-[#5f6368]">
               {description}
             </p>
 
@@ -94,7 +94,7 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onCancel}
                 disabled={busy}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#e4e4df] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0] disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-4 text-[13px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4] disabled:opacity-50"
               >
                 {cancelLabel}
               </button>
@@ -104,8 +104,8 @@ export function ConfirmDialog({
                 disabled={busy}
                 className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-[13px] font-medium text-white transition-colors disabled:opacity-60 ${
                   destructive
-                    ? 'bg-[#b91c1c] hover:bg-[#991b1b]'
-                    : 'bg-[#3730a3] hover:bg-[#312e81]'
+                    ? 'bg-[#c5221f] hover:bg-[#a50e0e]'
+                    : 'bg-[#1a73e8] hover:bg-[#1557b0]'
                 }`}
               >
                 {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}

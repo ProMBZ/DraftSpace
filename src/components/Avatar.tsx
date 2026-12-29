@@ -16,7 +16,7 @@ const SIZE_CLASSES: Record<NonNullable<AvatarProps['size']>, string> = {
 };
 
 const TONE_BY_INITIAL: Record<string, string> = {
-  A: 'bg-[#e0e7ff] text-[#312e81]',
+  A: 'bg-[#e8f0fe] text-[#1557b0]',
   J: 'bg-[#e6f4ea] text-[#14532d]',
   S: 'bg-[#f1f5f9] text-[#334155]',
 };
@@ -24,7 +24,7 @@ const TONE_BY_INITIAL: Record<string, string> = {
 export function Avatar({ name, src, size = 'sm', className = '' }: AvatarProps) {
   const [failed, setFailed] = useState(false);
   const initials = getInitials(name);
-  const fallbackTone = TONE_BY_INITIAL[initials[0]] ?? 'bg-[#eaeae5] text-[#40403d]';
+  const fallbackTone = TONE_BY_INITIAL[initials[0]] ?? 'bg-[#f1f3f4] text-[#3c4043]';
 
   if (src && !failed) {
     return (

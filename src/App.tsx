@@ -325,10 +325,10 @@ export default function App() {
 
   if (booting) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f5] px-4">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8f9fa] px-4">
         <DraftspaceMark className="h-9 w-9" />
-        <div className="mt-4 flex items-center gap-2 text-[13.5px] text-[#52524e]">
-          <Loader2 className="h-4 w-4 animate-spin text-[#3730a3]" aria-hidden="true" />
+        <div className="mt-4 flex items-center gap-2 text-[13.5px] text-[#5f6368]">
+          <Loader2 className="h-4 w-4 animate-spin text-[#1a73e8]" aria-hidden="true" />
           <span>Loading Draftspace…</span>
         </div>
       </div>
@@ -337,18 +337,18 @@ export default function App() {
 
   if (bootError || !currentUser) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f5] px-4 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8f9fa] px-4 text-center">
         <DraftspaceMark className="h-9 w-9" />
-        <h1 className="mt-5 text-[20px] font-semibold tracking-tight text-[#171717]">
+        <h1 className="mt-5 text-[20px] font-semibold tracking-tight text-[#202124]">
           Unable to open Draftspace
         </h1>
-        <p className="mt-2 max-w-sm text-[14px] text-[#6b6b65]">
+        <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#5f6368]">
           {bootError || 'The local server could not initialize your demo workspace.'}
         </p>
         <button
           type="button"
           onClick={() => void bootstrapSession()}
-          className="mt-6 inline-flex h-10 items-center justify-center rounded-lg bg-[#3730a3] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[#312e81]"
+          className="mt-6 inline-flex h-10 items-center justify-center rounded-md bg-[#1a73e8] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[#1557b0]"
         >
           Retry connection
         </button>
@@ -358,29 +358,29 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#f7f7f5] text-[#171717]">
+      <div className="min-h-screen bg-[#f8f9fa] text-[#202124]">
         {activeDocId ? (
           docLoading ? (
-            <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f5] px-4">
-              <Loader2 className="h-5 w-5 animate-spin text-[#3730a3]" aria-hidden="true" />
-              <p className="mt-3 text-[13.5px] text-[#52524e]">Opening document…</p>
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8f9fa] px-4">
+              <Loader2 className="h-5 w-5 animate-spin text-[#1a73e8]" aria-hidden="true" />
+              <p className="mt-3 text-[13.5px] text-[#5f6368]">Opening document…</p>
             </div>
           ) : docError || !activeDoc ? (
-            <div className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f5] px-4 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#e4e4df] bg-white text-[#52524e]">
+            <div className="flex min-h-screen flex-col items-center justify-center bg-[#f8f9fa] px-4 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#dadce0] bg-white text-[#5f6368]">
                 <FileWarning className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h1 className="mt-4 text-[20px] font-semibold tracking-tight text-[#171717]">
+              <h1 className="mt-4 text-[20px] font-semibold tracking-tight text-[#202124]">
                 {docError?.status === 403 ? 'Access restricted' : 'Document unavailable'}
               </h1>
-              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#6b6b65]">
+              <p className="mt-2 max-w-md text-[14px] leading-relaxed text-[#5f6368]">
                 {docError?.message ||
                   'This document may have been deleted or removed from your shared workspace.'}
               </p>
               <button
                 type="button"
                 onClick={handleBackToWorkspace}
-                className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#3730a3] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#312e81]"
+                className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-[#1a73e8] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#1557b0]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>Back to workspace</span>

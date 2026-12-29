@@ -66,7 +66,7 @@ export function RenameDialog({ doc, busy, onSave, onClose }: RenameDialogProps) 
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => !busy && onClose()}
-            className="absolute inset-0 bg-[#171717]/30 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-[#202124]/30 backdrop-blur-[1px]"
           />
 
           <motion.form
@@ -75,10 +75,10 @@ export function RenameDialog({ doc, busy, onSave, onClose }: RenameDialogProps) 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#e4e4df] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(23,23,23,0.18)]"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-[#dadce0] bg-white p-6 shadow-[0_24px_48px_-16px_rgba(32,33,36,0.18)]"
           >
             <div className="flex items-start justify-between gap-4">
-              <h2 id="rename-dialog-title" className="text-[17px] font-semibold tracking-tight text-[#171717]">
+              <h2 id="rename-dialog-title" className="text-[17px] font-semibold tracking-tight text-[#202124]">
                 Rename document
               </h2>
               <button
@@ -86,14 +86,14 @@ export function RenameDialog({ doc, busy, onSave, onClose }: RenameDialogProps) 
                 onClick={onClose}
                 disabled={busy}
                 aria-label="Close dialog"
-                className="-mr-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#767670] hover:bg-[#f3f3f0] hover:text-[#171717] disabled:opacity-50"
+                className="-mr-1 -mt-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5f6368] hover:bg-[#f1f3f4] hover:text-[#202124] disabled:opacity-50"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-4">
-              <label htmlFor="rename-input" className="block text-[13px] font-medium text-[#52524e]">
+              <label htmlFor="rename-input" className="block text-[13px] font-medium text-[#5f6368]">
                 Title
               </label>
               <input
@@ -107,10 +107,10 @@ export function RenameDialog({ doc, busy, onSave, onClose }: RenameDialogProps) 
                 }}
                 maxLength={160}
                 placeholder="Untitled Document"
-                className="mt-1.5 h-10 w-full rounded-lg border border-[#e4e4df] bg-white px-3 text-[14px] text-[#171717] transition-colors focus:border-[#3730a3] focus:outline-none focus:ring-2 focus:ring-[#3730a3]/15"
+                className="mt-1.5 h-10 w-full rounded-lg border border-[#dadce0] bg-white px-3 text-[14px] text-[#202124] transition-colors focus:border-[#1a73e8] focus:outline-none focus:ring-2 focus:ring-[#1a73e8]/15"
               />
               {error && (
-                <p role="alert" className="mt-2 text-[12.5px] text-[#b91c1c]">
+                <p role="alert" className="mt-2 text-[12.5px] text-[#c5221f]">
                   {error}
                 </p>
               )}
@@ -121,14 +121,14 @@ export function RenameDialog({ doc, busy, onSave, onClose }: RenameDialogProps) 
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#e4e4df] bg-white px-4 text-[13px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0] disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#dadce0] bg-white px-4 text-[13px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4] disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={busy}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#3730a3] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-60"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1a73e8] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#1557b0] disabled:opacity-60"
               >
                 {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
                 <span>Save title</span>

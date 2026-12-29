@@ -112,36 +112,36 @@ export function VersionHistoryPanel({
           exit={{ opacity: 0, x: 24 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Document version history"
-          className="no-print fixed inset-y-0 right-0 z-30 flex w-full max-w-[380px] flex-col border-l border-[#e4e4df] bg-white shadow-[-12px_0_32px_-20px_rgba(23,23,23,0.18)] lg:top-[113px]"
+          className="no-print fixed inset-y-0 right-0 z-30 flex w-full max-w-[380px] flex-col border-l border-[#dadce0] bg-white shadow-[-12px_0_32px_-20px_rgba(32,33,36,0.18)] lg:top-[120px]"
         >
           {/* Header */}
-          <div className="flex shrink-0 items-center justify-between border-b border-[#ecece7] px-4 py-3.5">
+          <div className="flex shrink-0 items-center justify-between border-b border-[#e8eaed] px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <History className="h-4 w-4 text-[#52524e]" aria-hidden="true" />
-              <h2 className="text-[14px] font-semibold text-[#171717]">Version history</h2>
+              <History className="h-4 w-4 text-[#5f6368]" aria-hidden="true" />
+              <h2 className="text-[14px] font-semibold text-[#202124]">Version history</h2>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close version history"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#767670] transition-colors hover:bg-[#f3f3f0] hover:text-[#171717]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#5f6368] transition-colors hover:bg-[#f1f3f4] hover:text-[#202124]"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {canEdit && (
-            <div className="shrink-0 border-b border-[#ecece7] px-4 py-2.5">
+            <div className="shrink-0 border-b border-[#e8eaed] px-4 py-2.5">
               <button
                 type="button"
                 disabled={savingCheckpoint}
                 onClick={() => void handleSaveCheckpoint()}
-                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#e4e4df] bg-[#fafaf8] px-3 text-[12.5px] font-medium text-[#171717] transition-colors hover:bg-[#f3f3f0] disabled:opacity-60"
+                className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-[#dadce0] bg-[#f8f9fa] px-3 text-[12.5px] font-medium text-[#202124] transition-colors hover:bg-[#f1f3f4] disabled:opacity-60"
               >
                 {savingCheckpoint ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : (
-                  <BookmarkPlus className="h-3.5 w-3.5 text-[#3730a3]" aria-hidden="true" />
+                  <BookmarkPlus className="h-3.5 w-3.5 text-[#1a73e8]" aria-hidden="true" />
                 )}
                 <span>Save checkpoint</span>
               </button>
@@ -153,7 +153,7 @@ export function VersionHistoryPanel({
             {error && (
               <div
                 role="alert"
-                className="mb-3 flex items-start gap-2 rounded-lg border border-[#fecaca] bg-[#fef2f2] px-3 py-2 text-[12.5px] text-[#991b1b]"
+                className="mb-3 flex items-start gap-2 rounded-lg border border-[#f5c2c0] bg-[#fce8e6] px-3 py-2 text-[12.5px] text-[#a50e0e]"
               >
                 <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
@@ -161,13 +161,13 @@ export function VersionHistoryPanel({
             )}
 
             {selected && (
-              <div className="mb-4 rounded-xl border border-[#c7d2fe] bg-[#eef2ff]/50 p-3.5">
+              <div className="mb-4 rounded-xl border border-[#d2e3fc] bg-[#e8f0fe]/50 p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[12px] font-semibold text-[#3730a3] tabular-nums">
+                    <p className="text-[12px] font-semibold text-[#1a73e8] tabular-nums">
                       Preview · v{selected.version} ({selected.reason})
                     </p>
-                    <p className="mt-0.5 truncate text-[13.5px] font-medium text-[#171717]">
+                    <p className="mt-0.5 truncate text-[13.5px] font-medium text-[#202124]">
                       {selected.title}
                     </p>
                   </div>
@@ -175,13 +175,13 @@ export function VersionHistoryPanel({
                     type="button"
                     onClick={() => setSelected(null)}
                     aria-label="Close preview"
-                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[#52524e] hover:bg-white"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[#5f6368] hover:bg-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <p className="mt-2.5 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[#e4e4df] bg-white p-2.5 text-[12.5px] leading-relaxed text-[#333330]">
+                <p className="mt-2.5 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[#dadce0] bg-white p-2.5 text-[12.5px] leading-relaxed text-[#3c4043]">
                   {extractPlainText(selected.content) || 'Empty document'}
                 </p>
 
@@ -190,7 +190,7 @@ export function VersionHistoryPanel({
                     type="button"
                     disabled={restoringId === selected.id}
                     onClick={() => void handleRestore(selected)}
-                    className="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#3730a3] px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-[#312e81] disabled:opacity-60"
+                    className="mt-3 inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1a73e8] px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-[#1557b0] disabled:opacity-60"
                   >
                     {restoringId === selected.id ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -206,11 +206,11 @@ export function VersionHistoryPanel({
             {loading ? (
               <div className="space-y-2.5" aria-busy="true">
                 {[0, 1, 2].map((i) => (
-                  <div key={i} className="h-16 animate-pulse rounded-xl border border-[#ecece7] bg-[#fafaf8]" />
+                  <div key={i} className="h-16 animate-pulse rounded-xl border border-[#e8eaed] bg-[#f8f9fa]" />
                 ))}
               </div>
             ) : versions.length === 0 ? (
-              <p className="py-10 text-center text-[13px] text-[#767670]">
+              <p className="py-10 text-center text-[13px] text-[#5f6368]">
                 No saved versions yet.
               </p>
             ) : (
@@ -225,20 +225,20 @@ export function VersionHistoryPanel({
                         onClick={() => void handlePreview(ver)}
                         className={`w-full rounded-xl border p-3 text-left transition-colors ${
                           isSelected
-                            ? 'border-[#3730a3] bg-[#eef2ff]/40'
-                            : 'border-[#e4e4df] bg-white hover:border-[#c9c9c2] hover:bg-[#fafaf8]'
+                            ? 'border-[#1a73e8] bg-[#e8f0fe]/40'
+                            : 'border-[#dadce0] bg-white hover:border-[#bdc1c6] hover:bg-[#f8f9fa]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[12.5px] font-semibold text-[#171717] tabular-nums">
+                          <span className="text-[12.5px] font-semibold text-[#202124] tabular-nums">
                             v{ver.version} · {idx === 0 ? 'Latest' : ver.reason}
                           </span>
-                          <span className="shrink-0 text-[11.5px] text-[#767670] tabular-nums">
+                          <span className="shrink-0 text-[11.5px] text-[#5f6368] tabular-nums">
                             {formatRelativeTime(ver.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-1 truncate text-[12.5px] text-[#52524e]">{ver.title}</p>
-                        <div className="mt-2 flex items-center gap-2 text-[11.5px] text-[#767670]">
+                        <p className="mt-1 truncate text-[12.5px] text-[#5f6368]">{ver.title}</p>
+                        <div className="mt-2 flex items-center gap-2 text-[11.5px] text-[#5f6368]">
                           <Avatar name={ver.author.name} src={ver.author.avatarUrl} size="xs" />
                           <span>{ver.author.name}</span>
                           <span aria-hidden="true">·</span>

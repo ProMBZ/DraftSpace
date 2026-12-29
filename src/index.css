@@ -5,19 +5,22 @@
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #f7f7f5;
-  --color-sidebar: #efefec;
+  /* Crisp cool-neutral + Google Docs-inspired blue palette */
+  --color-canvas: #f8f9fa;
+  --color-sidebar: #f8f9fa;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f3f3f0;
-  --color-border-hairline: #e4e4df;
-  --color-border-strong: #d4d4ce;
-  --color-ink: #171717;
-  --color-ink-secondary: #52524e;
-  --color-ink-muted: #767670;
-  --color-accent: #3730a3;
-  --color-accent-hover: #312e81;
-  --color-accent-soft: #eef2ff;
-  --color-accent-border: #c7d2fe;
+  --color-surface-subtle: #f1f3f4;
+  --color-toolbar: #edf2fa;
+  --color-border-hairline: #dadce0;
+  --color-border-subtle: #e8eaed;
+  --color-border-strong: #bdc1c6;
+  --color-ink: #202124;
+  --color-ink-secondary: #5f6368;
+  --color-ink-muted: #70757a;
+  --color-accent: #1a73e8;
+  --color-accent-hover: #1557b0;
+  --color-accent-soft: #e8f0fe;
+  --color-accent-border: #d2e3fc;
 }
 
 @layer base {
@@ -55,20 +58,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Tiptap Editorial Canvas Styling */
+@keyframes saving-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.saving-progress-bar {
+  animation: saving-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Tiptap Document Sheet Styling */
 .draftspace-editor .tiptap {
   outline: none;
-  min-height: 460px;
+  min-height: 520px;
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.72;
-  letter-spacing: -0.005em;
+  font-size: 15.5px;
+  line-height: 1.68;
+  letter-spacing: -0.003em;
   overflow-wrap: break-word;
 }
 
 .draftspace-editor .tiptap > * + * {
-  margin-top: 0.9em;
+  margin-top: 0.85em;
 }
 
 .draftspace-editor .tiptap p {
@@ -76,18 +92,18 @@
 }
 
 .draftspace-editor .tiptap p + p {
-  margin-top: 0.95em;
+  margin-top: 0.9em;
 }
 
 .draftspace-editor .tiptap h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.65rem, 2.3vw, 2rem);
   font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  color: #141413;
-  margin-top: 1.55em;
-  margin-bottom: 0.45em;
+  line-height: 1.25;
+  letter-spacing: -0.022em;
+  color: #202124;
+  margin-top: 1.45em;
+  margin-bottom: 0.4em;
 }
 
 .draftspace-editor .tiptap h1:first-child {
@@ -96,13 +112,13 @@
 
 .draftspace-editor .tiptap h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.8vw, 1.48rem);
+  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
   font-weight: 600;
   line-height: 1.32;
-  letter-spacing: -0.018em;
-  color: #1c1c1a;
-  margin-top: 1.45em;
-  margin-bottom: 0.4em;
+  letter-spacing: -0.015em;
+  color: #202124;
+  margin-top: 1.35em;
+  margin-bottom: 0.35em;
 }
 
 .draftspace-editor .tiptap h2:first-child {
@@ -111,31 +127,31 @@
 
 .draftspace-editor .tiptap h3 {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 600;
   line-height: 1.38;
-  color: #232320;
-  margin-top: 1.25em;
-  margin-bottom: 0.35em;
+  color: #202124;
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
 }
 
 .draftspace-editor .tiptap ul {
   list-style-type: disc;
-  padding-left: 1.45rem;
-  margin-top: 0.65em;
-  margin-bottom: 0.85em;
+  padding-left: 1.5rem;
+  margin-top: 0.55em;
+  margin-bottom: 0.75em;
 }
 
 .draftspace-editor .tiptap ol {
   list-style-type: decimal;
-  padding-left: 1.45rem;
-  margin-top: 0.65em;
-  margin-bottom: 0.85em;
+  padding-left: 1.5rem;
+  margin-top: 0.55em;
+  margin-bottom: 0.75em;
 }
 
 .draftspace-editor .tiptap li {
-  margin-top: 0.32em;
-  padding-left: 0.25rem;
+  margin-top: 0.28em;
+  padding-left: 0.2rem;
 }
 
 .draftspace-editor .tiptap li > p {
@@ -143,41 +159,41 @@
 }
 
 .draftspace-editor .tiptap blockquote {
-  padding-left: 1.1rem;
-  border-left: 2px solid #d4d4ce;
-  color: #52524e;
+  padding-left: 1rem;
+  border-left: 1px solid #dadce0;
+  color: #5f6368;
   font-style: italic;
-  margin: 1.2em 0;
+  margin: 1.15em 0;
 }
 
 .draftspace-editor .tiptap strong {
   font-weight: 600;
-  color: #121211;
+  color: #202124;
 }
 
 .draftspace-editor .tiptap u {
   text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
-  text-decoration-color: #6366f1;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
 }
 
 .draftspace-editor .tiptap code {
   font-family: var(--font-mono);
   font-size: 0.87em;
-  background-color: #f3f3f0;
-  color: #27272a;
+  background-color: #f1f3f4;
+  color: #202124;
   padding: 0.14em 0.38em;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 .draftspace-editor .tiptap pre {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background-color: #f3f3f0;
-  color: #1f1f1d;
-  border: 1px solid #e4e4df;
-  border-radius: 10px;
+  background-color: #f8f9fa;
+  color: #202124;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
   padding: 0.9rem 1.1rem;
   overflow-x: auto;
   line-height: 1.6;
@@ -191,14 +207,14 @@
 
 .draftspace-editor .tiptap hr {
   border: none;
-  border-top: 1px solid #e4e4df;
+  border-top: 1px solid #dadce0;
   margin: 1.75em 0;
 }
 
 .draftspace-editor .tiptap p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   float: left;
-  color: #9e9e97;
+  color: #80868b;
   pointer-events: none;
   height: 0;
 }
@@ -214,7 +230,7 @@
   }
 }
 
-/* Custom subtle scrollbars */
+/* Subtle native scrollbars */
 .subtle-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -223,11 +239,11 @@
   background: transparent;
 }
 .subtle-scroll::-webkit-scrollbar-thumb {
-  background: #d4d4ce;
+  background: #dadce0;
   border-radius: 9999px;
 }
 .subtle-scroll::-webkit-scrollbar-thumb:hover {
-  background: #b8b8b0;
+  background: #bdc1c6;
 }
 
 /* Clean PDF / Print Output */
@@ -239,7 +255,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #111110 !important;
+    color: #202124 !important;
   }
 
   .no-print {
