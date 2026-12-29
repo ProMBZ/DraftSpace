@@ -5,7 +5,8 @@
 - **Assessment:** Ajaia LLC AI-Native Full Stack Developer Assessment
 - **Short Description:** A collaborative, Google Docs–inspired document workspace featuring rich-text editing, debounced autosave with optimistic concurrency, `.md`/`.txt` import, Markdown and PDF export, live collaborator presence, comments, version history, and role-based sharing.
 - **Live Product URL:** https://draftspace-ajaia.vercel.app/
-- **Walkthrough Video:** Pending — the walkthrough video will be supplied separately or added to the Google Drive folder once recorded.
+- **Walkthrough Video:** https://www.loom.com/share/06f7e5ca3c18414a858600aacedfcf1a
+- **LinkedIn:** https://www.linkedin.com/in/mbz1415/
 
 ## Package Contents (`Draftspace - Ajaia LLC Assessment/`)
 
@@ -18,7 +19,7 @@
 | `02 - Documentation/SUBMISSION.md`               | Ready     | This submission summary and deliverable checklist                        |
 | `03 - Links/LIVE_PRODUCT_URL.txt`                | Ready     | Contains `https://draftspace-ajaia.vercel.app/` (verified `HTTP/2 200`)  |
 | `03 - Links/WALKTHROUGH_VIDEO_URL.txt`           | Pending   | Contains `WALKTHROUGH VIDEO LINK: PENDING` until recorded                |
-| `04 - Screenshots/SCREENSHOTS_PENDING.txt`       | Pending   | Notes container limitation and 4 genuine screenshots to capture manually |
+| `03 - Links/LINKEDIN_PROFILE_URL.txt`            | Ready     | Contains the verified LinkedIn profile URL |\n| `04 - Screenshots/SCREENSHOTS_INDEX.md`          | Ready     | Index for three genuine live-app screenshots captured from the browser |
 
 ## Implemented Features
 
@@ -55,7 +56,7 @@ Executed directly against this codebase before packaging:
 
 - **Demo authentication only**: Seeded passwordless profiles for reviewer convenience (not production auth/SSO).
 - **Static-host persistence**: The live Vercel deployment runs without a persistent server database, so edits, comments, and shares on `draftspace-ajaia.vercel.app` persist in each visitor's browser `localStorage` via `src/lib/localBackend.ts`. Full multi-session SQLite persistence runs locally via `npm run dev` or `NODE_ENV=production npm start` on Node.js 22+.
-- **No automated screenshots captured**: Headless Chromium/Playwright is unavailable in this container environment; genuine screenshots should be captured manually from the live URL.
+- **Screenshots**: Three genuine screenshots were captured from the live product in a browser and added under `04 - Screenshots/`.
 - **Unused template/duplicate packages**: `@google/genai` (base starter template) and `@tiptap/extension-underline` (bundled natively in `StarterKit` v3) remain listed in `package.json` without being imported.
 
 ## Intentionally Deprioritized & Future Improvements
